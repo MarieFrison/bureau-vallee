@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau Vallée · Pôle pro · créé par Marie Frison</title>
+<meta name="author" content="Marie Frison, d’après une idée de Maryline Crapsky">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#1d2433;--muted:#5b6476;--line:#dde3ee;--pri:#17376b;--pri-soft:#e6eefa;--acc:#ff6b4a;--acc-ink:#fff;--sun:#ffd23f;--mint:#20b486;
+--l1:#1e8e4a;--l2:#8cc63f;--l3:#f39c12;--l4:#d63a2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--pri)}
+.top{display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;max-width:1180px;margin:0 auto}
+.top img{height:46px;width:46px}.top b{display:block;font-size:1.05rem}.top span{font-size:.8rem;color:var(--muted)}.sp{flex:1}
+.pill{background:var(--sun);color:#1d2433;border-radius:999px;padding:.2rem .8rem;font-weight:800;white-space:nowrap}
+nav{display:flex;gap:.35rem;flex-wrap:wrap;padding:0 1rem .55rem;max-width:1180px;margin:0 auto}
+nav button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.3rem .8rem;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
+nav button[aria-current="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+nav button .ok{color:var(--mint);font-weight:900}nav button[aria-current="true"] .ok{color:#fff}
+nav button.prof{margin-left:auto;border-style:dashed}
+main{max-width:1180px;margin:0 auto;padding:1rem}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+h1{font-size:1.85rem;line-height:1.15;margin:.2rem 0}h2{font-size:1.25rem;margin:0 0 .6rem}h3{font-size:1.05rem;margin:.9rem 0 .4rem}h4{margin:.8rem 0 .3rem}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted)}
+.small{font-size:.85rem;color:var(--muted)}
+.say{display:flex;gap:.8rem;background:var(--pri-soft);border-radius:14px;padding:.9rem 1rem;align-items:flex-start}
+.say .av{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800}
+.say b.nm{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}.say p{margin:.15rem 0 0}
+.postit{background:#fff3a6;color:#3b3200;border-radius:4px;padding:1rem 1.1rem;box-shadow:3px 4px 0 rgba(0,0,0,.12);transform:rotate(-.6deg);font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;position:relative}
+.postit::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.6)}
+.postit b{font-family:system-ui,Arial,sans-serif}
+.vise{border-left:4px solid var(--pri);background:var(--pri-soft);border-radius:0 12px 12px 0;padding:.7rem 1rem}
+.vise .pb{font-size:1.06rem;font-weight:650;display:block;margin:.15rem 0 .4rem}.vise ul{margin:.2rem 0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.3rem 0}.chips span{font-size:.78rem;font-weight:700;border-radius:999px;padding:.12rem .7rem;background:var(--pri-soft)}.chips span.m{background:var(--ink);color:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:.42rem .5rem;text-align:left;vertical-align:top}th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.tw{overflow-x:auto}
+label.f{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92rem;margin:.55rem 0}
+input[type=text],input[type=password],input[type=date],textarea,select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:.5rem .6rem;width:100%}
+textarea{min-height:4.2rem;resize:vertical}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--pri);color:#fff;font:inherit;font-weight:700;padding:.5rem 1.05rem;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.acc{background:var(--acc);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem}.opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:.35rem .7rem;font:inherit;font-size:.88rem;cursor:pointer;text-align:left}
+.opts button[aria-pressed="true"]{border-color:var(--pri);background:var(--pri);color:#fff}.opts button .c{display:block;font-size:.72rem;opacity:.8}
+.sw{display:flex;flex-wrap:wrap;gap:.35rem}.sw button{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line);cursor:pointer}.sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
+.okm,.kom,.infom{border-radius:10px;padding:.45rem .7rem;font-size:.9rem;font-weight:600;margin:.25rem 0}.okm{background:#e3f6ec;color:#14582f}.kom{background:#fdecea;color:#8a1f17}.infom{background:var(--pri-soft)}
+/* bouteille mascotte */
+.stage{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem;background:radial-gradient(circle at 50% 40%,#fff7d6,transparent 70%)}
+.bubble-talk{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:.5rem 1rem;font-weight:900;font-size:1.3rem;position:relative;animation:bob 1.6s ease-in-out infinite}
+.bubble-talk::after{content:"";position:absolute;bottom:-14px;left:50%;border:10px solid transparent;border-top-color:var(--ink);transform:translateX(-50%)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mascot{cursor:pointer;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}.mascot.shake{animation:shake .9s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bub{animation:rise 2.4s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mascot,.bubble-talk,.eye,.bub,.flip{animation:none!important}}
+.cards{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.dcard{width:230px;min-height:170px;border-radius:16px;padding:1rem;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:.35rem}
+.dcard .k{font-size:.72rem;letter-spacing:.1em;font-weight:800;opacity:.9}.dcard b{font-size:1.35rem;line-height:1.15}.dcard .ic{font-size:2.2rem}
+.flip{animation:flip .7s ease-out}@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+/* étiquette */
+.lblwrap{width:100%;overflow:hidden;position:relative}.lblwrap .label{transform-origin:0 0;position:absolute;left:0;top:0}
+.label{width:210mm;height:70mm;display:grid;grid-template-columns:58mm 94mm 58mm;font-family:Arial,sans-serif;overflow:hidden;border:.2mm solid #bbb;color:var(--lt)}
+.label .pn{padding:3.5mm 3.5mm;display:flex;flex-direction:column;gap:1.2mm;position:relative}
+.label .mid{align-items:center;justify-content:center;text-align:center;border-left:.3mm dashed rgba(0,0,0,.15);border-right:.3mm dashed rgba(0,0,0,.15)}
+.label .ic{font-size:16mm;line-height:1}.label .brand{font-size:3.4mm;letter-spacing:.6mm;text-transform:uppercase;font-weight:800;opacity:.85}.label .dn{font-size:10mm;line-height:1.02}.label .vol{font-size:3.6mm;font-weight:800}
+.label .badge{background:var(--la);color:var(--lb);border-radius:3mm;padding:.6mm 2.4mm;font-size:3.2mm;font-weight:800}
+.label .tiny{font-size:2.35mm;line-height:1.3}.label .slo{font-size:4.6mm;font-weight:800;line-height:1.15}
+.label .bc{background:#fff;padding:1mm;border-radius:1mm;align-self:flex-start}.label .rec{font-size:2.4mm;display:flex;gap:1.5mm;align-items:center}
+.label .rec .tri{font-size:5mm;line-height:1}
+.bottle-prev{display:flex;justify-content:center}
+.check-list{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem}.check-list span.on{color:#1d8a52;font-weight:700}
+/* prix */
+.ticket{font-family:"Courier New",monospace;background:#fff;color:#1d2433;border:1px dashed #a2abbe;border-radius:6px;padding:.7rem .9rem;max-width:460px}
+.ticket .l{display:flex;justify-content:space-between;gap:.5rem}.ticket hr{border:0;border-top:1px dashed #a2abbe}
+.thermo{display:flex;align-items:center;gap:.6rem;margin:.4rem 0}.thermo .bar{flex:1;height:14px;border-radius:999px;background:linear-gradient(90deg,#20b486,#ffd23f,#ff6b4a);position:relative}.thermo .bar i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
+/* grille */
+.ind{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem}
+.crit{display:block;font-size:.88rem;border-left:3px solid var(--acc);padding:.15rem .6rem;margin:.2rem 0}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.4rem 0 .2rem}@media (max-width:680px){.lv{grid-template-columns:1fr 1fr}}
+.lv label{position:relative;border:2px solid var(--c);border-radius:10px;padding:.45rem .55rem .45rem 1.6rem;font-size:.82rem;cursor:pointer;background:var(--card)}
+.lv label::before{content:"";position:absolute;left:.55rem;top:.7rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.lv input{position:absolute;opacity:0}.lv label:has(input:checked){background:var(--c);color:#fff}.lv label:has(input:checked)::before{background:#fff}.lv label:has(input:focus-visible){outline:3px solid var(--ink)}
+.lv .me{display:block;font-size:.7rem;font-weight:800;margin-top:.2rem}
+.l1{--c:var(--l1)}.l2{--c:var(--l2)}.l3{--c:var(--l3)}.l4{--c:var(--l4)}
+.chip{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.76rem;font-weight:700;color:#fff;background:#8a93a5}.chip.c1{background:var(--l1)}.chip.c2{background:var(--l2);color:#1d2433}.chip.c3{background:var(--l3)}.chip.c4{background:var(--l4)}
+.valid{display:flex;flex-direction:column;gap:.4rem;border:2px solid var(--sun);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}.valid.ok{border-color:var(--l1)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.plan .postit{min-height:150px;cursor:pointer;display:flex;flex-direction:column;gap:.3rem}.plan .postit:nth-child(2n){transform:rotate(.8deg);background:#ffd9e6}.plan .postit:nth-child(3n){background:#d6f5e8;transform:rotate(-1deg)}
+.plan .postit .st{font-family:system-ui,Arial;font-size:.78rem;font-weight:800}.plan .postit.done{opacity:.8}.plan .postit.done .st{color:#1d8a52}
+.stamp{border:3px solid var(--mint);color:var(--mint);border-radius:8px;padding:0 .4rem;font-weight:900;transform:rotate(-8deg);display:inline-block;font-family:system-ui}
+.toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:.65rem 1.1rem;border-radius:12px;font-weight:600;max-width:92vw;z-index:40}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.confetti i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:fall 2.6s ease-in forwards}@keyframes fall{to{top:105%;transform:rotate(720deg)}}
+.prompter{position:fixed;inset:0;background:#000;color:#fff;z-index:50;overflow:hidden}.prompter .txt{position:absolute;left:8%;right:8%;font-size:clamp(28px,5vw,56px);line-height:1.4;font-weight:700;text-align:center}.prompter .bar{position:absolute;top:0;left:0;right:0;display:flex;gap:.5rem;justify-content:center;padding:.6rem;background:rgba(0,0,0,.7);z-index:2}.prompter .mid{position:absolute;left:0;right:0;top:40%;border-top:2px dashed rgba(255,210,63,.6)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}@media (max-width:900px){.split{grid-template-columns:1fr}}
+.qa{border-bottom:1px solid var(--line);padding:.4rem 0}.qa b{display:block;font-size:.82rem;color:var(--muted)}.qa div{white-space:pre-wrap}
+.corr{background:#fff8e1;color:#3b3200;border-radius:12px;padding:.8rem 1rem}
+tr.cur td{background:var(--pri-soft)}
+.drop{border:3px dashed var(--line);border-radius:14px;padding:1.1rem;text-align:center}.drop.over{border-color:var(--pri);background:var(--pri-soft)}
+/* ===== interface pétillante ===== */
+:root{--pri:#2459a8;--pri-soft:#e6eefa;--acc:#cf4420;--sun:#ffd60a;--mint:#00c2a8;--bg:#f8fafd;--line:#d5e0f0}
+body{font-family:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;background:linear-gradient(135deg,#ffe3f1 0%,#e9e3ff 35%,#d9fbf4 70%,#fff6cc 100%);background-attachment:fixed;min-height:100vh}
+.fizz{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.fizz i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(255,255,255,0) 70%);border:2px solid rgba(255,255,255,.7);animation:fizz linear infinite}
+@keyframes fizz{to{transform:translateY(-115vh) translateX(30px)}}
+header,main,footer{position:relative;z-index:1}
+header{background:linear-gradient(90deg,#cf4420,#2459a8 45%,#00c2a8);border-bottom:0;box-shadow:0 6px 20px rgba(23,55,107,.3)}
+.top b,.top span{color:#fff}.top .small{color:#fff}.top img{background:#fff;border-radius:50%;padding:2px}
+.pill{background:#ffd60a;font-size:1.05rem;box-shadow:0 3px 0 #c9a400;animation:pulse 2.4s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+nav button{border:0;color:#fff;background:rgba(255,255,255,.18);font-weight:700}nav button:hover{background:rgba(255,255,255,.32);transform:translateY(-2px)}
+nav button[aria-current="true"]{background:#fff;color:#2459a8;box-shadow:0 4px 0 rgba(0,0,0,.15)}nav button .ok{color:#ffd60a}nav button[aria-current="true"] .ok{color:#00c2a8}
+nav button.prof{border:2px dashed rgba(255,255,255,.7)}
+.card{border:0;border-radius:24px;box-shadow:0 10px 30px rgba(23,55,107,.12);border-top:8px solid var(--mc,#2459a8);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+h1{font-size:2.3rem;font-weight:800;background:linear-gradient(90deg,#cf4420,#2459a8,#00c2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{color:var(--mc,#2459a8)}
+.btn{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .12s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.acc{background:linear-gradient(90deg,#cf4420,#ff7a3d)}.btn:not(.alt):not(.acc){background:linear-gradient(90deg,#2459a8,#3b82f6)}
+.opts button{border-radius:999px;border-width:3px;font-weight:600}.opts button:hover{transform:scale(1.05)}.opts button[aria-pressed="true"]{background:linear-gradient(90deg,#cf4420,#2459a8);border-color:transparent;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.vise{background:linear-gradient(90deg,#fff,#e6eefa);border-left:8px solid #cf4420;border-radius:0 20px 20px 0}
+.say{background:linear-gradient(90deg,#fff9ec,#e6eefa)}
+.plan .postit{font-size:1.02rem;transition:transform .2s}.plan .postit:hover{transform:rotate(0) scale(1.05);z-index:2}
+.plan .postit:nth-child(4n){background:#d9e8ff}.plan .postit:nth-child(5n){background:#ffe0c2}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;background:linear-gradient(120deg,#cf4420,#2459a8 55%,#00c2a8);color:#fff;border-radius:28px;padding:1.4rem 1.6rem;box-shadow:0 14px 34px rgba(23,55,107,.35);overflow:hidden;position:relative}
+.hero h1{color:#fff;background:none;-webkit-text-fill-color:#fff;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0}
+.hero h1 span{display:inline-block;animation:wave 1.8s ease-in-out infinite}.hero p{font-size:1.15rem;margin:.5rem 0 0}
+@keyframes wave{50%{transform:translateY(-8px) rotate(-3deg)}}
+.hero .big{animation:dance 1.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes dance{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero .big{margin:0 auto}}
+#buddy{position:fixed;right:14px;bottom:10px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+#buddy svg{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:bob 2.4s ease-in-out infinite;transition:transform .2s}
+#buddy.jump svg{animation:jump .6s ease-out}@keyframes jump{30%{transform:translateY(-40px) rotate(-8deg)}60%{transform:translateY(0) rotate(5deg)}}
+#buddy.sad svg{animation:shake .7s}
+.bsay{max-width:260px;background:#fff;color:#1d2433;border:3px solid #1d2433;border-radius:18px 18px 4px 18px;padding:.5rem .8rem;font-weight:700;margin-bottom:.4rem;box-shadow:4px 4px 0 #cf4420;opacity:0;transform:translateY(10px) scale(.9);transition:.25s;pointer-events:none}
+.bsay.on{opacity:1;transform:none}
+@media (max-width:640px){#buddy svg{width:70px}.bsay{max-width:200px;font-size:.85rem}}
+.toast{display:none}
+main{padding-bottom:180px}
+@media (prefers-reduced-motion:reduce){.fizz,.hero h1 span,.hero .big,#buddy svg,.pill{animation:none!important}}
+.ig{max-width:380px;background:#fff;color:#1d2433;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);margin:0 auto}.igh{display:flex;gap:.5rem;align-items:center;padding:.5rem .7rem}.iga{width:2rem;height:2rem;border-radius:50%;background:linear-gradient(45deg,#ffd60a,#cf4420,#2459a8);color:#fff;display:grid;place-items:center;font-size:.6rem;font-weight:900}.igimg svg{display:block;width:100%;height:auto}.igb{padding:.5rem .7rem;font-size:1.3rem}.igt{font-size:.88rem;margin-top:.3rem;white-space:pre-wrap}.igt .tags{color:#2563eb}.hearts{cursor:pointer;color:#999;display:inline-block;transition:.2s}.hearts.liked{color:#cf4420;transform:scale(1.4)}
+.cap{border:3px solid #cf4420;border-radius:20px;padding:.9rem 1rem;margin:.6rem 0;background:linear-gradient(180deg,#fff,#fff9ec)}
+.capbar{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:.5rem 0}.capbar i{display:block;height:100%;background:linear-gradient(90deg,#cf4420,#2459a8);transition:width .4s}
+.capdots{display:flex;flex-wrap:wrap;gap:.3rem}.capdots button{min-width:2rem;height:2rem;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 .5rem}.capdots button.ok{background:#00c2a8;border-color:#00c2a8;color:#fff}.capdots button.cur{outline:3px solid #2459a8}
+.capstep{display:flex;gap:.9rem;align-items:flex-start;margin-top:.8rem}.capn{flex:none;width:3rem;height:3rem;border-radius:50%;background:linear-gradient(135deg,#cf4420,#2459a8);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:900}
+.see{background:#e8fff8;border-left:5px solid #00c2a8;border-radius:0 10px 10px 0;padding:.4rem .7rem;margin:.6rem 0}
+.secret{background:linear-gradient(135deg,#1d2433,#2459a8);color:#fff;border-radius:18px;padding:1.2rem;max-width:420px;margin:.5rem 0;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:filter .3s}.secret .k{display:block;font-size:.75rem;letter-spacing:.12em;opacity:.8;margin-bottom:.3rem}.secret b{font-size:1.25rem}.secret.hid b{filter:blur(9px)}
+/* ===== Coque Factory ===== */
+.tilt{transition:transform .15s ease-out;transform-style:preserve-3d;display:inline-block}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem}
+.conc{border:2px dashed var(--line);border-radius:16px;padding:.6rem .8rem;margin:.6rem 0}
+.bars{display:grid;gap:.5rem;margin:.6rem 0}.bars .bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;gap:.6rem;align-items:center}.bars .bar i{display:block;height:26px;border-radius:999px;transition:width .6s cubic-bezier(.3,1.6,.5,1);min-width:8px}
+.studio2{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:1.2rem;align-items:start}.stagec{position:sticky;top:120px;text-align:center;background:radial-gradient(circle at 50% 40%,#fff,#e6eefa);border-radius:24px;padding:1rem}
+.sw{display:flex;flex-wrap:wrap;gap:.4rem}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #bccfea;cursor:pointer;transition:transform .15s}.sw button:hover{transform:scale(1.15)}.sw button[aria-pressed="true"]{box-shadow:0 0 0 3px #1d2433;transform:scale(1.15)}
+.shop{background:#fff;color:#1d2433;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:1rem;display:flex;flex-direction:column;gap:.35rem;max-width:340px;margin:0 auto}.shimg{background:#eef3fb;border-radius:14px;text-align:center;padding:.6rem}.stars{color:#ffb300}.shprice{font-size:1.5rem;font-weight:800;color:#e8364f}.shop ul{margin:0;padding-left:1rem;list-style:none}
+.simbox{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.simbox span{background:#fff;border-radius:999px;padding:.35rem .8rem;box-shadow:0 2px 0 rgba(0,0,0,.08);color:#1d2433}.simbox .win{background:#3ddc97;font-weight:800}.simbox .mid{background:#ffd60a;font-weight:800}.simbox .lose{background:#ff8a8a;font-weight:800}
+.gauge2{height:18px;background:#eee;border-radius:999px;overflow:hidden}.gauge2 i{display:block;height:100%;background:linear-gradient(90deg,#cf4420,#ffd60a,#3ddc97);transition:width .3s}
+table.cr input{width:100%;min-width:90px}
+.qi{border-bottom:1px dashed var(--line);padding:.5rem 0}.qq{font-weight:700;margin:.2rem 0 .4rem}.why{margin:.4rem 0 0;font-size:.92rem}.why.ok{color:#0a7a4f}.why.ko{color:#c0392b}.score2{font-size:1.3rem;font-weight:800;color:var(--mc)}
+.opts button.good{background:#3ddc97!important;color:#0b3d2a!important;border-color:#0a7a4f!important}.opts button.bad{background:#ff8a8a!important;color:#5a0b0b!important}.opts.col{flex-direction:column;align-items:stretch}.opts.col button{text-align:left}
+.eqq{background:var(--pri-soft);border-radius:14px;padding:.5rem .7rem;margin:.5rem 0}
+.phoneform{max-width:320px;margin:0 auto;background:#fff;color:#1d2433;border:10px solid #1d2433;border-radius:34px;padding:1rem;min-height:420px;display:flex;flex-direction:column;gap:.5rem}.pf-top{background:linear-gradient(90deg,#2ec4f1,#2459a8);color:#fff;border-radius:12px;padding:.5rem;font-weight:800;text-align:center}.pf-q{border-bottom:1px solid #eee;padding:.3rem 0}.pf-a{color:#2459a8;margin-top:.2rem}.pf-open{height:34px;border:1px solid #ccc;border-radius:8px}
+table.enq td{vertical-align:top}.enq .off{color:#ddd}.enq td:nth-child(2){color:#ffb300;white-space:nowrap}
+.donut{--p:50;width:150px;height:150px;border-radius:50%;background:conic-gradient(#2ec4f1 calc(var(--p)*1%),#eee 0);display:grid;place-items:center;margin:.8rem auto;animation:pop .6s}.donut span{width:110px;height:110px;border-radius:50%;background:#fff;color:#1d2433;display:grid;place-items:center;text-align:center;font-weight:800;font-size:1.4rem;line-height:1.1}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}.gal figure{margin:0;text-align:center;background:#fff;color:#1d2433;border-radius:18px;padding:.6rem;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.plan2 td,.plan2 th{text-align:center;padding:.3rem}.plan2 td.busy{background:#eee;color:#777;font-size:.8rem}.slot{border:2px dashed #2459a8;background:#fff;border-radius:10px;padding:.3rem .5rem;cursor:pointer;font-weight:700;color:#2459a8}.slot[aria-pressed="true"]{background:#3ddc97;border-style:solid;color:#0b3d2a}
+tr.cur td{background:#fff6cc}
+@media (max-width:760px){.studio2{grid-template-columns:1fr}.stagec{position:static}.bars .bar{grid-template-columns:80px 1fr auto}}
+@media (prefers-reduced-motion: reduce){.tilt{transition:none}}
+.opts.col button,.opts.col button[aria-pressed="true"]{transform:none!important;white-space:normal;max-width:100%}
+h1 .emo{-webkit-text-fill-color:initial;color:initial;background:none}
+/* ===== nouvelle palette Coque Factory : corail, fuchsia, indigo, turquoise, citron ===== */
+body{background:linear-gradient(135deg,#fff0e6 0%,#fdebe2 28%,#e3ecff 55%,#dcfbf2 78%,#fbffd6 100%);background-attachment:fixed}
+header{background:linear-gradient(90deg,#ffb21c,#cf4420 35%,#17376b 65%,#2563b8);box-shadow:0 6px 22px rgba(23,55,107,.3)}
+h1{background:linear-gradient(90deg,#ffb21c,#cf4420,#2563b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:linear-gradient(120deg,#ffb21c,#cf4420 40%,#17376b 70%,#2563b8);box-shadow:0 14px 34px rgba(23,55,107,.35)}
+.btn.acc{background:linear-gradient(90deg,#cf4420,#ffb21c)}.btn:not(.alt):not(.acc){background:linear-gradient(90deg,#2563b8,#17376b)}
+.pill{background:#ffc531;box-shadow:0 3px 0 #8fb515;color:#1d2433}
+nav button[aria-current="true"]{color:#cf4420}
+.card{box-shadow:0 10px 30px rgba(23,55,107,.13)}
+.fizz i{border-color:rgba(255,255,255,.8);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,214,235,.35) 45%,rgba(255,255,255,0) 70%)}
+/* résultat prévu */
+.prevq{display:flex;gap:1rem;align-items:center;background:linear-gradient(90deg,#fff6d6,#fdebe2);border-radius:18px;padding:.7rem 1rem;margin:.6rem 0;color:#1d2433}.prevq .big{font-size:2.6rem;font-weight:900;color:#cf4420;background:#fff;border-radius:16px;padding:.1rem .8rem;box-shadow:0 4px 0 rgba(0,0,0,.08);transform:rotate(-3deg)}
+/* objectif dessiné */
+.objzone{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:1rem;align-items:center;margin:.6rem 0}.objg svg{filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))}
+.pile{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;min-height:120px;background:repeating-linear-gradient(0deg,#fff,#fff 22px,#eef3fb 22px,#eef3fb 44px);border-radius:16px;padding:.6rem;border:3px dashed #bccfea}
+.pile i{width:18px;height:32px;border-radius:5px;border:2px solid #1d2433;position:relative;animation:pop .35s}.pile i::after{content:"";position:absolute;left:2px;top:2px;width:7px;height:9px;border-radius:3px;background:rgba(0,0,0,.35)}
+input.coqrange{-webkit-appearance:none;appearance:none;width:100%;height:18px;border-radius:999px;background:linear-gradient(90deg,#ff8a8a,#ffd166 35%,#06d6a0);margin:.8rem 0;padding:0;border:0}
+input.coqrange::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:56px;border-radius:9px;border:3px solid #1d2433;background:linear-gradient(135deg,#cf4420,#2563b8);cursor:grab;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+input.coqrange::-moz-range-thumb{width:30px;height:52px;border-radius:9px;border:3px solid #1d2433;background:linear-gradient(135deg,#cf4420,#2563b8);cursor:grab}
+/* guichet */
+.guichet .gu-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:#1d2433;color:#fff;border-radius:14px;padding:.5rem .8rem;margin:.6rem 0}.gu-prog{flex:1;min-width:120px;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}.gu-prog i{display:block;height:100%;background:linear-gradient(90deg,#ffc531,#06d6a0);transition:width .4s}.guichet .gu-top .small{color:#fff}
+.gu-step{border-left:5px solid #cf4420;background:#fff9ec;border-radius:0 14px 14px 0;padding:.5rem .8rem;margin:.6rem 0;color:#1d2433}
+.entcard{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#fff,#eef3fb);border:3px solid #1d2433;border-radius:20px;padding:1rem;margin:.8rem 0;box-shadow:8px 8px 0 #cf4420;animation:pop .5s;color:#1d2433}
+.entlogo{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:2.2rem;font-weight:900;border:4px solid #fff;box-shadow:0 0 0 3px #1d2433}.entcard>div:last-child{display:flex;flex-direction:column;gap:.15rem}.entn{font-size:1.6rem}
+/* caisse */
+.rm{border:2px dashed #bccfea;border-radius:18px;padding:.7rem;margin:.7rem 0;display:grid;gap:.5rem}.rm-cli{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.rm-pr b{color:#cf4420;font-size:1.15rem}
+.rm-till{display:flex;flex-wrap:wrap;gap:.4rem;background:#2b2f3a;border-radius:14px;padding:.5rem}.cashb{background:none;border:0;padding:0;cursor:pointer;transition:transform .12s}.cashb:hover{transform:translateY(-3px) scale(1.05)}
+.rm-tray{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;min-height:44px;background:#eef3fb;border-radius:12px;padding:.4rem;color:#1d2433}.rm-tot{margin-left:auto;font-size:1.2rem}
+.bill{display:inline-grid;place-items:center;width:70px;height:38px;border-radius:6px;font-weight:900;color:#1d2433;border:2px solid rgba(0,0,0,.25);font-size:.9rem}.bill.b5{background:#c9c9c9}.bill.b10{background:#ff9a8a}.bill.b20{background:#8ab4ff}.bill.b50{background:#ffb84d}
+.coin{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:800;font-size:.72rem;color:#1d2433;border:2px solid rgba(0,0,0,.3)}.coin.c2,.coin.c1{background:radial-gradient(circle,#ffe08a 45%,#c9c9c9 47%)}.coin.c05,.coin.c02,.coin.c01{background:#f2c94c;width:34px;height:34px}
+/* affiches */
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.6rem;padding:.6rem}
+.poster{position:relative;background:#fff;color:#1d2433;border-radius:8px;padding:1.2rem 1rem 1rem;border-top:14px solid var(--pc);box-shadow:0 14px 30px rgba(0,0,0,.14);transform:rotate(var(--rot));transition:transform .25s,box-shadow .25s;cursor:zoom-in;outline:none}
+.poster:hover,.poster:focus{transform:rotate(0) scale(1.04);box-shadow:0 22px 44px rgba(0,0,0,.2);z-index:2}
+.poster .tape{position:absolute;top:-22px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,255,255,.75);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.poster .pic{position:absolute;top:-6px;right:12px;font-size:2.8rem;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2));animation:bob 3s ease-in-out infinite}
+.poster .pnum{display:inline-block;background:var(--pc);color:#fff;font-weight:800;font-size:.75rem;border-radius:999px;padding:.1rem .6rem;text-transform:uppercase;letter-spacing:.05em}
+.poster h2{color:var(--pc);font-size:1.45rem;line-height:1.1;margin:.4rem 3rem .6rem 0}
+.poster .big1{font-size:1.1rem;font-weight:600}
+.poster ul{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.45rem}.poster ul li{display:flex;gap:.5rem;align-items:flex-start;background:color-mix(in srgb,var(--pc) 10%,#fff);border-radius:12px;padding:.4rem .6rem}.poster ul li span{font-size:1.3rem;line-height:1}
+.poster ol.steps{list-style:none;counter-reset:st;padding:0;margin:.4rem 0;display:grid;gap:.45rem}.poster ol.steps li{counter-increment:st;display:flex;gap:.6rem;align-items:flex-start}.poster ol.steps li::before{content:counter(st);flex:0 0 auto;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:900}
+.poster .formula{background:#1d2433;color:#fff;border-radius:12px;padding:.45rem .7rem;margin:.4rem 0;font-weight:600;font-size:.95rem}.poster .formula i{color:#ffc531;font-style:normal;font-weight:900;padding:0 .15rem}.poster .formula b{color:#ffd166}.poster .formula.win{background:var(--pc)}.poster .formula.win b{color:#fff}
+.poster .src{font-size:.85rem;background:#fffbe6;border-radius:10px;padding:.35rem .6rem;margin:.5rem 0 0}
+.poster.zoom{position:fixed;inset:5vh 50% auto auto;transform:translateX(50%) rotate(0) scale(1);width:min(560px,92vw);max-height:88vh;overflow:auto;z-index:60;cursor:zoom-out;font-size:1.15rem}
+.pback{position:fixed;inset:0;background:rgba(29,36,51,.55);z-index:59}
+@media (max-width:760px){.objzone{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.poster .pic,.pile i{animation:none}}
+.poster ul li{display:block;position:relative;padding-left:2.3rem}.poster ul li span{position:absolute;left:.55rem;top:.4rem}
+.poster ol.steps li{display:block;position:relative;padding-left:2.5rem;min-height:1.8rem}.poster ol.steps li::before{position:absolute;left:0;top:0}
+/* carte de visite vivante */
+.gu-grid{display:grid;grid-template-columns:1fr minmax(260px,380px);gap:1.2rem;align-items:start}
+.gu-card{position:sticky;top:120px;display:grid;gap:.5rem;background:radial-gradient(circle at 50% 30%,#fff,#eef3fb);border-radius:22px;padding:.9rem;box-shadow:0 10px 26px rgba(23,55,107,.15)}
+.bcard{position:relative;aspect-ratio:340/220;perspective:900px;cursor:pointer;transition:transform .2s}.bcard:hover{transform:translateY(-3px) rotate(-1deg)}
+.bface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.4,.5,1);border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.25)}.bface svg{display:block;border-radius:16px}
+.bback{transform:rotateY(180deg)}.bcard.flip .bface{transform:rotateY(-180deg)}.bcard.flip .bback{transform:rotateY(0)}
+.popin{animation:popin .6s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box;transform-origin:left center}@keyframes popin{0%{opacity:0;transform:scale(.3) translateX(-20px)}70%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+.bmeter{display:grid;gap:.25rem;font-size:.9rem;color:#1d2433}.bbar{height:12px;background:#eee;border-radius:999px;overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#cf4420,#ffd166,#06d6a0);transition:width .5s}
+.gu-fun{border-left-color:#ffd166;background:linear-gradient(90deg,#fffbea,#fff)}.tdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:.35rem;vertical-align:-3px;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+@media (max-width:860px){.gu-grid{grid-template-columns:1fr}.gu-card{position:static;order:-1}}
+@media (prefers-reduced-motion: reduce){.popin{animation:none}.bface{transition:none}}
+/* ===== Bureau Vallée : rouge, bleu, jaune, menthe ===== */
+body{background:linear-gradient(135deg,#ffe8ea 0%,#fff6d6 30%,#e4ecff 62%,#dcfbf2 100%);background-attachment:fixed}
+header{background:linear-gradient(90deg,#cf4420,#e8643c 35%,#2459a8 65%,#17376b);box-shadow:0 6px 22px rgba(23,55,107,.28)}
+h1{background:linear-gradient(90deg,#cf4420,#2459a8,#17376b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:linear-gradient(120deg,#cf4420,#e8643c 35%,#2459a8 70%,#17376b)}
+.btn.acc{background:linear-gradient(90deg,#cf4420,#ff8a00)}.btn:not(.alt):not(.acc){background:linear-gradient(90deg,#17376b,#2459a8)}
+.pill{background:#ffd23f;box-shadow:0 3px 0 #c9a400;color:#1d2433}nav button[aria-current="true"]{color:#cf4420}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.lnk{background:#fff;border:2px solid #d6defa;border-radius:999px;padding:.35rem .8rem;font-weight:700;text-decoration:none;color:#17376b}.lnk:hover{background:#eef2ff}
+.idcard{border:3px solid #1d2433;border-radius:18px;overflow:hidden;background:#fff;color:#1d2433;box-shadow:6px 6px 0 #cf4420}.idhead{display:flex;gap:.8rem;align-items:center;background:#17376b;color:#fff;padding:.6rem .9rem}.idhead b{display:block;letter-spacing:.08em}.idhead span{font-size:.85rem;opacity:.85}.idlogo{width:46px;height:46px;border-radius:12px;background:#cf4420;display:grid;place-items:center;font-weight:900;font-size:1.2rem;border:3px solid #fff}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem;padding:.9rem}.idgrid .wide{grid-column:1/-1}.idgrid textarea{min-height:56px}
+.phone{max-width:520px;background:#1d2433;border-radius:24px;padding:.8rem;color:#fff}.ph-top{background:#00b39b;border-radius:14px;padding:.5rem .8rem;font-weight:700;margin-bottom:.5rem}.phone label{color:#fff}
+.memo{background:#fff8c7;border-left:6px solid #ffd23f;border-radius:0 14px 14px 0;padding:.7rem 1rem;color:#1d2433;transform:rotate(-.4deg);box-shadow:0 6px 14px rgba(0,0,0,.08);margin:.5rem 0}.memo ul{margin:.4rem 0 0}
+table.calc input{width:100%;min-width:90px}table.calc th{text-align:left}
+table.enq2 input{width:72px;text-align:center;padding:.3rem}table.enq2 td,table.enq2 th{text-align:center;padding:.25rem}.giv{background:#eef2ff;font-weight:800;color:#17376b}
+input.cok{background:#d8f7ea!important;border-color:#06a77d!important}input.cko{background:#ffe1e1!important;border-color:#e63946!important}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem}
+.bars{display:grid;gap:.45rem;margin:.8rem 0}.bars .bar{display:grid;grid-template-columns:minmax(90px,190px) 1fr auto;gap:.6rem;align-items:center}.bars .bar i{display:block;height:24px;border-radius:999px;transition:width .6s cubic-bezier(.3,1.6,.5,1)}
+.opts.col{flex-direction:column;align-items:stretch}.opts.col button,.opts.col button[aria-pressed="true"]{text-align:left;transform:none!important;white-space:normal;max-width:100%}
+.opts button.good{background:#3ddc97!important;color:#0b3d2a!important;border-color:#0a7a4f!important}.opts button.bad{background:#ff8a8a!important;color:#5a0b0b!important}
+.qi{border-bottom:1px dashed var(--line);padding:.5rem 0}.qq{font-weight:700;margin:.2rem 0 .4rem}.why{margin:.4rem 0 0;font-size:.92rem}.why.ok{color:#0a7a4f}.why.ko{color:#c0392b}.score2{font-size:1.3rem;font-weight:800;color:var(--mc)}
+.mail{border:2px solid #d6defa;border-radius:16px;overflow:hidden;background:#fff;color:#1d2433}.mail-h{background:#f3f6ff;padding:.6rem .9rem;display:grid;gap:.3rem;border-bottom:1px solid #d6defa}.mail>label{padding:.6rem .9rem}.mail textarea{min-height:200px}
+.pfam{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:.6rem 0}.pcard{border:3px solid #1d2433;border-radius:18px;background:#fff;padding:1rem;cursor:pointer;display:grid;gap:.4rem;justify-items:center;font-size:1rem;transition:transform .25s;box-shadow:0 6px 0 rgba(0,0,0,.12)}.pcard .pi{font-size:2.6rem}.pcard:hover{transform:translateY(-4px) rotate(-2deg)}.pcard.on{background:linear-gradient(135deg,#ffd23f,#ff8a00);transform:rotateY(360deg);transition:transform .7s}
+.studio2{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:1.2rem;align-items:start}.flyer{position:sticky;top:120px}.flyer svg{border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.tdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:.35rem;vertical-align:-3px;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+/* correction au tableau */
+.corrmode{background:#fff}.corrmode:fullscreen{overflow:auto;padding:2rem;font-size:1.35rem}.ctitle{font-size:1.8rem;margin:.8rem 0}
+.cgrid{display:grid;gap:.8rem}.citem{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;border:2px solid #d6defa;border-radius:16px;padding:.7rem 1rem;background:#f8faff;color:#1d2433}.citem .cq{font-size:1.1em}.citem .ca{grid-column:1/-1}.citem.open{border-color:#06a77d;background:#f0fff8}.citem.open .ca{animation:pop .4s;font-size:1.05em}
+.citem .ca table{font-size:.95em}
+@media (max-width:760px){.studio2{grid-template-columns:1fr}.flyer{position:static;max-width:320px}}
+/* aides graduées */
+.helpcard{border-top-color:#00b39b!important;background:linear-gradient(180deg,#fff,#f0fffa)}
+.hbox{border-radius:14px;padding:.6rem .8rem;margin:.5rem 0;color:#1d2433}.hbox.new{animation:rvin .5s ease-out}.hbox>b{display:block;margin-bottom:.25rem}
+.hbox.h1{background:#fff8c7}.hbox.h2{background:#e4ecff}.hbox.h3{background:#fdebe2}.hbox.h4{background:#dcfbf2}
+.hbtn.h1{background:linear-gradient(90deg,#ffd23f,#ff8a00)!important;color:#1d2433}.hbtn.h2{background:linear-gradient(90deg,#2563b8,#2459a8)!important}.hbtn.h3{background:linear-gradient(90deg,#e8643c,#cf4420)!important}.hbtn.h4{background:linear-gradient(90deg,#00b39b,#06a77d)!important}
+.ex{background:#fff;border:2px dashed #9aa5c4;border-radius:12px;padding:.5rem .7rem;margin:.4rem 0}
+/* pas à pas */
+.pap{background:#fff}.pap:fullscreen{overflow:auto;padding:2rem 3rem;font-size:1.3rem;display:flex;flex-direction:column;gap:1rem}
+.pstage{background:radial-gradient(circle at 20% 0%,#fff6d6,#fff 45%,#eef2ff);border-radius:22px;padding:1.2rem 1.4rem;margin:.8rem 0;min-height:340px;animation:pop .4s;color:#1d2433}
+.pcount{display:inline-block;background:#17376b;color:#fff;border-radius:999px;padding:.2rem .8rem;font-weight:700;font-size:.85em}
+.ptitle{font-size:1.9em;margin:.5rem 0 .8rem;color:#1d2433}
+.pf{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;font-size:1.9em;font-weight:800;margin:1rem 0}.pf .rv{background:#fff;border-radius:14px;padding:.2rem .6rem;box-shadow:0 4px 0 rgba(0,0,0,.08)}.pf .res{color:#cf4420}
+.rv{opacity:0;animation:rvin .5s cubic-bezier(.3,1.5,.5,1) forwards}@keyframes rvin{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+.pex{font-size:1.1em;text-align:center;max-width:820px;margin:.4rem auto}
+.pret{background:#1d2433;color:#fff;border-radius:14px;padding:.6rem 1rem;font-size:1.05em}.pret b{color:#ffd23f;margin-right:.4rem}
+.pnote{background:#fffbe6;border:2px dashed #ffd23f;border-radius:14px;padding:.6rem 1rem;color:#5a4a00}
+.pctrl{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.pdots{display:flex;gap:.35rem}.pdot{width:16px;height:16px;border-radius:50%;border:2px solid #17376b;background:#fff;cursor:pointer;padding:0}.pdot.done{background:#9aa5c4}.pdot.on{background:#cf4420;transform:scale(1.3)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.6rem 0}.dcard{background:#fff;border-radius:16px;border-top:8px solid var(--c);padding:.7rem 1rem;box-shadow:0 6px 16px rgba(0,0,0,.08);animation:pop .5s}.dcard span{display:block;font-size:.9em;color:#555}.dcard b{font-size:1.25em}
+.stack3{display:flex;height:54px;border-radius:12px;overflow:hidden;max-width:760px;margin:1rem auto;border:3px solid #1d2433}.sb{color:#fff;font-weight:800;display:grid;place-items:center;min-width:14px}
+table.ptab{font-size:.92em}table.ptab td,table.ptab th{text-align:center;padding:.25rem .4rem}table.ptab td.hlc{background:#fff3a6;font-weight:900;color:#cf4420}table.ptab tr.hlr td{background:#d8f7ea;font-weight:900}
+
+#print{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ @page etiq{size:A4 landscape;margin:10mm}
+ header,main,footer,.toast,.prompter{display:none!important}#print{display:block;color:#000;font-size:10.5pt;font-family:Arial,sans-serif}
+ #print h1{font-size:16pt;color:#17376b}#print h2{font-size:13pt;color:#17376b;margin:10pt 0 4pt;break-after:avoid}#print table{font-size:9.5pt;margin-bottom:6pt}#print td,#print th{border:1px solid #bbb}#print .pb{break-before:page}
+ #print .lblpage{page:etiq;display:flex;flex-direction:column;gap:10mm;align-items:center;break-after:page}#print .lblpage:last-child{break-after:auto}#print .label{border:.2mm dashed #999;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print .cut{font-size:8pt;color:#555;text-align:center}
+ body{background:#fff}}
+/* ===== signature et animations ludiques ===== */
+.sign{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-weight:700}
+.heroby{display:inline-flex;align-items:center;gap:.7rem;margin-top:1rem;color:#fff}
+.heroby img{width:64px;height:64px;border-radius:50%;background:#fff;flex:none;animation:signbob 3.4s ease-in-out infinite}
+.heroby .sign{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.1;position:relative;padding:0 .3rem .35rem 0;animation:write 1.6s .3s cubic-bezier(.4,0,.3,1) backwards}
+.heroby .sign small{display:block;font-size:.74em}
+.heroby .sign::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;background:#ffc531;transform-origin:0 50%;animation:underline .6s 1.7s ease-out backwards}
+@keyframes write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+@keyframes underline{from{transform:scaleX(0)}}
+@keyframes signbob{50%{transform:rotate(8deg) scale(1.06)}}
+.uib{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0}
+.uib[aria-pressed="false"]{opacity:.65;background:rgba(0,0,0,.25);text-decoration:line-through}
+.uib:focus-visible,.stn:focus-visible{outline:3px solid #ffc531;outline-offset:2px}
+.wave{transform-box:fill-box;transform-origin:0 100%;animation:coucou 1.4s ease-in-out infinite}@keyframes coucou{50%{transform:rotate(22deg)}}
+/* chaîne de fabrication */
+.usine{padding:0;overflow:hidden}.usine .uh{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;padding:1rem 1.2rem .6rem}.usine .uh h2{margin:0}
+.usine .scene{display:block;width:100%;height:200px;background:#dcebfa}
+.tapis{animation:tapis 1.1s linear infinite}@keyframes tapis{to{transform:translateX(40px)}}
+.roue{transform-box:fill-box;transform-origin:center;animation:roue 1.6s linear infinite}@keyframes roue{to{transform:rotate(360deg)}}
+.bc{animation:convoi 18s linear infinite;cursor:pointer}
+@keyframes convoi{0%{transform:translate(-70px,62px)}93%{transform:translate(1010px,62px)}100%{transform:translate(1026px,170px)}}
+.piston{animation:piston 3s ease-in-out infinite}@keyframes piston{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(12px)}}
+.lampe{animation:lampe 1.5s steps(2,jump-none) infinite}@keyframes lampe{from{opacity:1}to{opacity:.3}}
+.goutte{animation:goutte 1.5s ease-in infinite}@keyframes goutte{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:64px .4rem 1rem}
+.route .rail,.route .railf{position:absolute;top:88px;height:6px;border-radius:6px;left:calc(.4rem + (100% - .8rem)/10)}
+.route .rail{width:calc((100% - .8rem)*4/5);background:var(--line)}.route .railf{background:linear-gradient(90deg,#ffb21c,#cf4420);transition:width .8s}
+.stn{position:relative;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:0 .1rem;border-radius:14px}
+.stn .rond{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--card);border:4px solid var(--line);transition:transform .2s}
+.stn:hover .rond{transform:scale(1.14) rotate(-8deg)}.stn.ok .rond{background:var(--sc);border-color:var(--sc)}.stn.now .rond{border-color:var(--sc);animation:halo 1.8s ease-out infinite}
+@keyframes halo{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--sc) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+.pion{position:absolute;top:2px;width:30px;margin-left:-15px;pointer-events:none}.pion svg{display:block;width:30px;height:auto;animation:bob 1.5s ease-in-out infinite}
+@media (max-width:640px){.stn .rond{width:40px;height:40px;font-size:1.1rem;border-width:3px}.stn span.nm{display:none}.route .rail,.route .railf{top:81px}.usine .scene{height:170px}.top{flex-wrap:wrap}.uib{width:2.1rem;height:2.1rem}}
+/* tampon, grade, effets */
+.valid.ok{position:relative;padding-right:9.5rem;min-height:5.2rem}.valid .tampon{position:absolute;right:1rem;top:50%;margin-top:-1.25rem;border:4px solid #1e8e4a;color:#1e8e4a;border-radius:10px;padding:.05rem .7rem;font-weight:700;font-size:1.35rem;transform:rotate(-9deg)}
+.fx{position:fixed;z-index:70;pointer-events:none;left:0;top:0;line-height:1}
+.rankup{position:fixed;z-index:65;left:50%;top:26vh;translate:-50% 0;pointer-events:none;background:#1d2433;color:#fff;border-radius:22px;padding:1rem 1.8rem;text-align:center;font-size:1.05rem;box-shadow:0 18px 50px rgba(0,0,0,.35);width:max-content;max-width:90vw}.rankup b{display:block;font-size:1.8rem;line-height:1.15;color:#ffc531}
+.opts button[aria-pressed="true"],.pile i{animation:none}.pile i.neu{animation:pop .35s}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}.calm .fizz{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fizz{display:none}}
+@media print{.fizz,#buddy,.fx,.rankup,.confetti,.pback{display:none!important}}
+.top .pill{color:#1d2433}.hero h1 .mot{display:inline-block;white-space:nowrap;animation:none}
+@media (max-width:640px){.top{flex-wrap:nowrap;gap:.45rem}.top .sp,#saved{display:none}.top>div{flex:1;min-width:0}.top span{line-height:1.25}.top>div span{font-size:.72rem}.top img{width:40px;height:40px}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:none}nav button.prof{margin-left:0}}
+/* ===== palette encre et papier ===== */
+:root{color-scheme:light;--ink:#1d2433}
+body{background:repeating-linear-gradient(0deg,rgba(36,89,168,.13) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(36,89,168,.13) 0 1px,transparent 1px 28px),#f6f9fe}
+header{background:linear-gradient(90deg,#122b55,#1b4687 65%,#2459a8);border-bottom:5px solid #ffc531;box-shadow:0 6px 22px rgba(18,43,85,.25)}
+.hero{background:linear-gradient(120deg,#122b55,#1b4687 60%,#2866bd);box-shadow:0 14px 34px rgba(18,43,85,.3)}
+h1{background:linear-gradient(90deg,#17376b,#2563b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.acc{background:linear-gradient(90deg,#b93a18,#cf5426)}.btn:not(.alt):not(.acc){background:linear-gradient(90deg,#17376b,#2563b8)}
+.pill{background:#ffc531;box-shadow:0 3px 0 #c98f00}
+.opts button[aria-pressed="true"]{background:linear-gradient(90deg,#17376b,#2563b8)}
+.fizz i{border:0;background:none;border-radius:0;font-style:normal;opacity:.3;line-height:1}
+.heroby{margin-top:.9rem}
+.calm .rv{opacity:1!important}.calm .draw{stroke-dashoffset:0!important}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important}.draw{stroke-dashoffset:0!important}}
+.dcard b{color:#1d2433}
+/* tournée */
+.px{animation:px linear infinite}@keyframes px{to{transform:translateX(-1100px)}}
+.van{animation:van .5s ease-in-out infinite alternate}@keyframes van{to{transform:translateY(-3px)}}
+.rot{transform-box:fill-box;transform-origin:center;animation:roue .7s linear infinite}
+.fum{transform-box:fill-box;transform-origin:center;animation:fum 1.2s ease-out infinite}@keyframes fum{from{transform:translateX(0) scale(.4);opacity:.8}to{transform:translateX(-46px) scale(1.5);opacity:0}}
+.clip{cursor:pointer;animation:clip 11s linear infinite}@keyframes clip{from{transform:translateX(1180px)}to{transform:translateX(-80px)}}
+.pion{width:46px;margin-left:-23px;top:10px;font-size:40px;line-height:1;transform:none}.pion span{display:block;transform:scaleX(-1)}
+/* fiche, prix décomposé, sacoche */
+.fp{padding:.7rem .9rem 0;font-weight:600;font-size:.9rem}.fp .capbar i{background:linear-gradient(90deg,#ffc531,#0d8577)}
+.decomp{margin:1rem 0;color:#1d2433}.decomp .barre{display:flex;height:54px;border-radius:12px;overflow:hidden;border:3px solid #1d2433;background:#fff}.decomp .barre i{display:block;min-width:7px;transform-origin:0 50%}
+.decomp ul{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}.decomp li i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:.4rem;vertical-align:-2px}
+.sac{display:flex;align-items:center;gap:.8rem;margin:.8rem 0;background:#eef3fb;border-radius:16px;padding:.6rem 1rem;font-weight:600}.sac .sacic{font-size:2.4rem;line-height:1}.sac i{font-style:normal;font-size:1.5rem;margin-right:.3rem;display:inline-block}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><b>Bureau Vallée Pont-à-Mousson · Pôle commercial pro</b><span><strong>Lycée Jean Hanzelet, Pont-à-Mousson</strong> · Terminale MCV B · simulation de classe<br>Créé par <strong>Marie Frison</strong>, d'après une idée de <strong>Maryline Crapsky</strong></span></div><span class="sp"></span><span class="small" id="saved"></span><span class="pill" id="score" title="Mes trombones">0 📎</span><button class="uib" id="btnson" type="button" aria-pressed="true" aria-label="Sons" title="Sons : activer ou couper">🔊</button><button class="uib" id="btnanim" type="button" aria-pressed="true" aria-label="Animations" title="Animations : activer ou couper">✨</button></div>
+ <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer style="max-width:1180px;margin:0 auto;padding:0 1rem 2rem" class="small"><b>Créé par Marie Frison, Lycée Jean Hanzelet, Pont-à-Mousson, d'après une idée de Maryline Crapsky.</b> Document de classe. Le magasin de Pont-à-Mousson, M. Pial, le pot à crayons « Tonic », les prix d'achat, l'enquête et le relevé de prix sont inventés pour l'exercice. Sans lien avec l'enseigne Bureau Vallée ni avec les entreprises citées.</footer>
+<div id="print"></div>
+<script>
+/* ================= BUREAU VALLÉE · Terminale MCV B ================= */
+const APPID = "bureau-vallee-tmcvb", KEY = "bureau-vallee-tmcvb-v1", TKEY = "bureau-vallee-tmcvb-prof";
+const BOSS = {nom:"M. Pial", role:"responsable commercial, ton tuteur", court:"M. Pial", ini:"MP"};
+const LV = ["Très satisfaisant","Satisfaisant","Insatisfaisant","Très insatisfaisant"];
+const COMP = {
+ VEILLE:"Assurer la veille commerciale · Rechercher, hiérarchiser, exploiter et actualiser en continu les informations sur l'entreprise et son marché",
+ RECH:"Rechercher et analyser les informations à des fins d'exploitation · Collecter, traiter et analyser les informations externes",
+ FID:"Contribuer à des actions de fidélisation de la clientèle et de développement de la relation client · Concourir à la préparation et à l'organisation d'évènements et/ou d'opérations de fidélisation/développement de la relation client",
+ VAL:"Valoriser les produits et/ou les services · Mettre en valeur l'offre dans un salon, show-room, un espace de vente éphémère, chez le client, sur les sites marchands et sur les réseaux sociaux"
+};
+const COMP_BLOC = {VEILLE:"Bloc 1 · Conseiller et vendre", RECH:"Bloc 4B · Prospecter et valoriser l'offre commerciale", FID:"Bloc 3 · Fidéliser la clientèle et développer la relation client", VAL:"Bloc 4B · Prospecter et valoriser l'offre commerciale"};
+const LINKS = [["Bureau Vallée, c'est quoi exactement ?","http://portail.bureau-vallee.fr/bureau-vallee-cest-quoi-exactement/"],["Toute la franchise · Bureau Vallée","https://www.toute-la-franchise.com/franchise-24-bureau-vallee-commerce-master.html"],["Observatoire de la franchise · Bureau Vallée","https://www.observatoiredelafranchise.fr/creation-entreprise/franchise-bureau-vallee-12.htm"],["Le site de l'enseigne","https://www.bureau-vallee.fr"]];
+const FICHE = [["f_rs","Raison sociale / enseigne"],["f_siege","Siège social"],["f_fond","Fondateur(s)"],["f_date","Date de création"],["f_fr","Qu'est-ce qu'une franchise ?"],["f_geo","Champ d'action géographique"],["f_conc","Principaux concurrents"],["f_taille","Taille de l'entreprise (magasins, salariés, CA)"],["f_act","Activités"],["f_dd","Démarche de développement durable"],["f_prod","Produits et prestations vendus"],["f_autre","Autres informations utiles"]];
+const QFR = [["Le franchisé est propriétaire de son magasin : il est juridiquement indépendant.",true,"Oui : c'est un commerçant indépendant, lié au franchiseur par un contrat."],["Le franchiseur transmet son savoir-faire, sa marque et son enseigne.",true,"C'est le cœur du contrat de franchise."],["Le franchisé ne paie rien au franchiseur.",false,"Il verse un droit d'entrée puis une redevance (souvent un % du chiffre d'affaires)."],["Le franchisé peut changer le logo et le concept comme il veut.",false,"Il doit respecter le concept et l'image de l'enseigne : c'est la force du réseau."],["Un réseau de franchise peut mélanger magasins franchisés et magasins en propre (succursales).",true,"Bureau Vallée a des magasins franchisés et quelques magasins en propre."]];
+/* données du dossier */
+const PA = 4.83, TRANSP = 3, TRANSP_Q = 100, DISTRIB = 0.41, COEF = 1.45, TVA = 20;
+const C2 = (() => { const t = TRANSP/TRANSP_Q, d = PA*DISTRIB/100, cr = PA + t + d, ttc = cr*COEF, ht = ttc/(1+TVA/100); return {t, d, cr, ttc, ht}; })();
+const M2ROWS = [["a_pa","Prix d'achat HT",PA,.006],["a_tr","Frais de transport (par pot)",C2.t,.006],["a_di","Frais de distribution",C2.d,.006],["a_cr","Coût de revient",C2.cr,.012],["a_co","Coefficient multiplicateur",COEF,.006],["a_ttc","Prix de vente TTC",C2.ttc,.012],["a_tva","Taux de TVA (%)",TVA,.01],["a_ht","Prix de vente HT",C2.ht,.012]];
+const PRIX = [5.10,5.30,5.50,5.70,5.90,6.10,6.30,6.50,6.70,6.90], CHER = [0,0,0,6,9,25,27,32,36,45], MQ = [45,36,34,26,23,10,6,0,0,0], NTOT = 180;
+const ENQ = (() => { const pc = CHER.map(x => x/NTOT*100), pq = MQ.map(x => x/NTOT*100); let a = 0; const A = pc.map(x => a += x); const B = pq.map((_,i) => pq.slice(i).reduce((t,x) => t+x, 0)); return PRIX.map((p,i) => ({p, cc:pc[i], ap:A[i], cd:pq[i], bp:B[i], ach:100 - A[i] - B[i]})); })();
+const PSY = ENQ.reduce((m,r) => r.ach > m.ach ? r : m, ENQ[0]).p;
+const CONC = [["Entreprise Girard",5.80],["Buro Pro",5.69],["Mob Pro",5.70],["Fourniture Pro",5.78]], CMAX = 5.80;
+const POLS = [["Pénétration","Un prix plus bas que les concurrents pour gagner vite des parts de marché."],["Alignement","Un prix égal à celui des concurrents."],["Écrémage","Un prix plus élevé que les concurrents, justifié par la qualité, l'image ou les services."]];
+const PROMOS = {
+ "Par le prix":["🏷️",["Offre de lancement : -15 % sur le pot Tonic","Le 3e pot offert pour 2 achetés","Bon de réduction de 1 € sur la prochaine commande","Prix spécial « pack bureau » : pot Tonic + 10 stylos"]],
+ "Par l'objet":["🎁",["Un échantillon Tonic laissé au client après la visite","Une recharge de 6 stylos offerte pour 1 pot acheté","Un cadeau de bienvenue (agenda 2027) dès 5 pots","Un pot Tonic offert pour 50 € de commande de fournitures"]],
+ "Par le jeu":["🎲",["Jeu-concours : photo du bureau le mieux rangé","Tirage au sort parmi les commandes du mois","Carte à gratter remise lors de la visite"]]};
+const MATERIEL = [["Échantillons du pot Tonic","🧪"],["Fiche produit / argumentaire","📄"],["Catalogue pro Bureau Vallée","📘"],["Tablette pour prendre la commande","📱"],["Présentoir de comptoir","🗄️"],["Bons de commande","🧾"],["Flyer de l'offre","📰"],["Cartes de visite","💳"]];
+const COMMS = [["Mailing aux clients professionnels","📧"],["Post LinkedIn de l'agence","💼"],["Flyer remis lors des visites","📰"],["Appel téléphonique avant la visite","☎️"],["Affiche et PLV au magasin","🪧"],["Page de l'offre sur le site","🌐"],["SMS aux clients pros","💬"]];
+const CIBLESB2B = [["Les écoles et collèges","🏫"],["Les cabinets médicaux et paramédicaux","🩺"],["Les agences (immobilier, assurance, banque)","🏢"],["Les artisans et TPE","🔧"],["Les mairies et collectivités","🏛️"],["Les associations","🤝"]];
+const THEMES = {"Tonic":["#ff3d6e","#ffd23f","#1e3a8a"],"Bureau":["#1e3a8a","#e30613","#ffffff"],"Menthe":["#00b39b","#c6f432","#1d2433"],"Violet":["#7b2ff7","#ff8ad8","#ffffff"]};
+
+/* ---------- missions ---------- */
+const MISSIONS = [
+ {id:"m1", court:"Mon entreprise", titre:"Découvrir l'entreprise et son réseau", ic:"🏢", col:"#cf4420", modal:"Travail individuel",
+  postit:"Bienvenue au pôle commercial pro de Bureau Vallée Pont-à-Mousson ! Tu partages le secteur du Val de Lorraine avec nos deux autres commerciaux. Avant ta première tournée chez nos clients professionnels, tu dois connaître ton entreprise sur le bout des doigts : complète ta fiche d'identité, puis prépare ta phrase de présentation au téléphone.",
+  tache:"Veille informationnelle sur les produits et/ou les services et les concurrents · Recherche et exploitation d'informations externes", pb:"Comment présenter son entreprise de façon fiable et convaincante à un client professionnel ?",
+  ind:[["Je recherche et je sélectionne les informations sur l'entreprise.",["Fiche complète, informations exactes, récentes et sourcées","Fiche complète, une ou deux imprécisions","Fiche incomplète ou informations anciennes","Fiche non remplie"],["VEILLE","RECH"],"L'information recueillie et sélectionnée est fiable, récente et utile","12 rubriques ; sources citées ; chiffres datés."],
+   ["J'explique le fonctionnement de la franchise.",["Définition juste avec franchiseur, franchisé, contrat, redevance ; quiz 5/5","Définition juste, quiz 4/5","Définition approximative","Pas de définition"],["VEILLE"],"L'information est hiérarchisée et exploitée de façon pertinente","Définition ; quiz ; lien avec Bureau Vallée."],
+   ["Je présente l'entreprise au téléphone.",["Présentation claire, professionnelle, avec 2 atouts de l'enseigne","Présentation correcte, atouts peu précis","Présentation confuse","Pas de présentation"],["RECH"],"Les conclusions sont synthétisées et permettent une exploitation rationnelle","Prénom, enseigne, objet de l'appel, 2 atouts."]]},
+ {id:"m2", court:"Prix par les coûts", titre:"Calculer le prix par les coûts", ic:"🧮", col:"#17376b", modal:"Travail individuel",
+  postit:"Grande nouvelle : nous lançons une nouvelle référence, le pot à crayons « Tonic » ! Je veux trouver le meilleur prix de vente. On commence par nos coûts : voici ce que nous coûte le pot, calcule le prix de vente auquel nous arrivons.",
+  tache:"Veille informationnelle sur les produits et/ou les services et les concurrents (les prix et les marges)", pb:"À quel prix vendre le pot Tonic pour couvrir nos coûts et dégager une marge ?",
+  ind:[["Je calcule le coût de revient et le prix de vente.",["Tous les calculs justes du premier coup, détail des calculs","Calculs justes après correction","Une erreur persiste","Pas de calcul"],["VEILLE"],"L'information est hiérarchisée et exploitée de façon pertinente","Transport par pot ; frais de distribution ; coût de revient ; PV TTC ; PV HT."]]},
+ {id:"m3", court:"Prix psychologique", titre:"Trouver le prix psychologique", ic:"🧠", col:"#6b4a9c", modal:"Travail individuel",
+  postit:"Notre service marketing a interrogé 180 clients potentiels. Exploite les résultats de l'enquête : à quel prix le plus grand nombre de clients serait prêt à acheter le Tonic ? C'est notre prix psychologique.",
+  tache:"Recherche et exploitation d'informations externes", pb:"Quel prix le client est-il prêt à payer pour le pot Tonic ?",
+  ind:[["Je traite les résultats de l'enquête.",["Cumuls, pourcentages et acheteurs potentiels justes","Une colonne corrigée après vérification","Plusieurs erreurs persistent","Tableau non rempli"],["RECH"],"Les informations extraites sont sélectionnées, traitées et analysées de façon pertinente","Cumul croissant ; cumul décroissant ; % ; acheteurs potentiels."],
+   ["J'en déduis le prix psychologique.",["Prix psychologique juste et expliqué avec le graphique","Prix juste, explication légère","Prix faux mais démarche comprise","Pas de conclusion"],["RECH"],"Les conclusions sont synthétisées et permettent une exploitation rationnelle","Le prix qui a le plus d'acheteurs potentiels."]]},
+ {id:"m4", court:"Prix concurrence", titre:"Me positionner face à la concurrence", ic:"🔎", col:"#0d8577", modal:"Travail individuel",
+  postit:"Nos commerciaux ont relevé les prix de la concurrence. Complète avec tes propres relevés sur internet. Rappel : notre politique, c'est l'écrémage, car nous nous différencions avec de nombreux services. Ensuite, envoie-moi ton prix final par mail, en t'appuyant sur les trois méthodes.",
+  tache:"Veille informationnelle sur les produits et/ou les services et les concurrents · Recherche et exploitation d'informations externes", pb:"Quel prix de vente retenir pour le pot Tonic face à nos concurrents ?",
+  ind:[["Je relève et j'analyse les prix des concurrents.",["Deux relevés réels sourcés, politique identifiée, prix cohérent avec l'écrémage","Relevés justes, prix peu justifié","Un seul relevé ou prix incohérent","Pas de relevé"],["VEILLE","RECH"],"L'information recueillie et sélectionnée est fiable, récente et utile","2 relevés avec lien ; politique d'écrémage ; prix au-dessus du concurrent le plus cher."],
+   ["Je propose un prix final argumenté à mon tuteur.",["Mail professionnel, prix final justifié par les 3 méthodes","Mail correct, justification partielle","Mail peu professionnel ou sans justification","Pas de mail"],["RECH"],"Les conclusions sont synthétisées et permettent une exploitation rationnelle","Objet ; formule d'appel ; 3 méthodes ; prix retenu ; formule de politesse."]]},
+ {id:"m5", court:"Opération promo", titre:"Préparer l'opération promotionnelle", ic:"📣", col:"#b86200", modal:"Travail individuel",
+  postit:"Le Tonic est prêt ! Pour que nos commerciaux le valorisent lors de leurs prochaines visites chez nos clients pros, prépare l'opération promotionnelle : la cible, l'offre, le matériel et la communication. Et fais-moi un flyer qui donne envie !",
+  tache:"Contribution à la proposition et à l'organisation des opérations de fidélisation (visites, appels, relances personnalisées…) · Actions de promotion (show-room, salons, mise en place du produit chez le client) et de présentation de l'offre commerciale", pb:"Comment faire connaître et vendre le Tonic à nos clients professionnels ?",
+  ind:[["Je propose une opération promotionnelle adaptée.",["Cible, offre, matériel et communication cohérents et justifiés, coût de l'offre calculé","Opération cohérente, justification légère","Opération peu adaptée à la cible","Pas d'opération"],["FID"],"L'organisation est maitrisée, la contribution est utile au bon déroulé de l'événement et/ou de l'opération","Cible pro ; type de promotion ; prix promotionnel ; 3 matériels ; 2 moyens de communication."],
+   ["Je crée un support qui valorise le produit.",["Flyer attractif : accroche, caractéristiques, bénéfices, offre, appel à l'action, image de l'enseigne respectée","Flyer complet, peu attractif","Flyer incomplet","Pas de flyer"],["VAL"],"Les produits et ou/ les services de l'entreprise sont valorisés · L'image de l'entreprise est respectée","Accroche ; 2 bénéfices ; offre ; prix ; appel à l'action ; coordonnées."]]}
+];
+const RES = [
+ ["La franchise","<p class='big1'>Un réseau de <b>commerçants indépendants</b> sous une même enseigne.</p><ul><li><span>🏢</span>Le <b>franchiseur</b> apporte la marque, l'enseigne et son savoir-faire</li><li><span>🏪</span>Le <b>franchisé</b> est propriétaire de son magasin</li><li><span>💶</span>Il paie un <b>droit d'entrée</b> puis une <b>redevance</b></li><li><span>📜</span>Un <b>contrat</b> fixe les règles à respecter</li></ul>","🤝","#cf4420"],
+ ["Le prix par les coûts","<div class='formula'>Prix d'achat <i>+</i> frais <i>=</i> <b>Coût de revient</b></div><div class='formula'>Coût de revient <i>×</i> coefficient <i>=</i> <b>Prix de vente TTC</b></div><div class='formula win'>PV TTC <i>÷</i> 1,20 <i>=</i> <b>PV HT</b></div><p class='src'>Frais de transport par pot = frais pour 100 pots ÷ 100 · Frais en % = prix d'achat × taux ÷ 100</p>","🧮","#17376b"],
+ ["Le prix psychologique","<ol class='steps'><li>Je transforme chaque nombre de personnes en <b>%</b> : nb ÷ 180 × 100</li><li><b>A</b> : j'additionne les % « trop cher » <b>en descendant</b> (cumul croissant)</li><li><b>B</b> : j'additionne les % « mauvaise qualité » <b>en remontant</b> depuis le bas (cumul décroissant)</li><li><b>Acheteurs potentiels</b> = 100 − A − B</li><li>Le <b>prix psychologique</b> est celui qui a le <b>plus</b> d'acheteurs potentiels</li></ol>","🧠","#6b4a9c"],
+ ["Les politiques de prix","<ul><li><span>⬇️</span><b>Pénétration</b> : sous les concurrents, pour conquérir le marché</li><li><span>⏸️</span><b>Alignement</b> : au même prix que les concurrents</li><li><span>⬆️</span><b>Écrémage</b> : au-dessus des concurrents, justifié par la qualité, l'image ou les services</li></ul>","📈","#0d8577"],
+ ["La promotion des ventes","<ul><li><span>🏷️</span><b>Par le prix</b> : réduction immédiate, lot, bon de réduction, offre de lancement</li><li><span>🎁</span><b>Par l'objet</b> : échantillon, cadeau, prime, produit en plus</li><li><span>🎲</span><b>Par le jeu</b> : concours, loterie, tirage au sort (un règlement est obligatoire)</li></ul><p class='src'>Une opération = une cible + une offre + du matériel + de la communication.</p>","📣","#b86200"],
+ ["Le mail professionnel","<ol class='steps'><li><b>Un objet</b> clair</li><li><b>Une formule d'appel</b> : « Monsieur Pial, »</li><li><b>Le contexte</b> en une phrase</li><li><b>Les résultats</b> et ta proposition, justifiée</li><li><b>Une formule de politesse</b> et ta signature</li></ol>","📧","#cf4420"]
+];
+
+/* ---------- état et outils ---------- */
+/* le magasin de l'exercice est maintenant à Pont-à-Mousson : le corrigé protégé d'origine est adapté à l'ouverture */
+const LIEUX = [[/,? ?(aux |· )?Terres Saint-Jean/g,""],[/([dD])['’]Épinal/g,"$1e Pont-à-Mousson"],[/(?<!Viviani[ ,(]{1,3})Épinal/g,"Pont-à-Mousson"],[/secteur des Vosges/g,"secteur du Val de Lorraine"],[/Mary la prof/gi,"Marie Frison"]];
+function ailleurs(x){ if (typeof x === "string") return LIEUX.reduce((t, l) => t.replace(l[0], l[1]), x); if (x && typeof x === "object") Object.keys(x).forEach(k => x[k] = ailleurs(x[k])); return x; }
+let S = {v:{}, g:{}, done:{}, view:"home"};
+try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.v) S = Object.assign(S, r); } catch(e){}
+let saveT; function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); $("saved").textContent = "Enregistré"; } catch(e){ $("saved").textContent = "Pense à « Enregistrer mon travail »"; } }, 250); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = k => S.v[k] || "";
+const num = s => { const m = String(s == null ? "" : s).replace(/\u00a0/g," ").replace(/(\d)\s(?=\d)/g,"$1").match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : NaN; };
+const eur = n => isFinite(n) ? n.toLocaleString("fr-FR",{minimumFractionDigits:2, maximumFractionDigits:2}) + " €" : "—";
+const fr = (n, d) => isFinite(n) ? n.toLocaleString("fr-FR",{minimumFractionDigits:d, maximumFractionDigits:d}) : "—";
+const near = (a, b, t) => isFinite(a) && Math.abs(a - b) <= (t || 0.011);
+const slug = s => String(s || "stagiaire").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const lst = (V, k) => (V[k] || "").split("|").filter(Boolean);
+var toast = function(t){ alert(t); };
+var react = function(t){ toast(t); };
+function confetti(){ if (calm()) return; const c = document.createElement("div"); c.className = "confetti"; const cols = ["#cf4420","#2459a8","#ffd23f","#00b39b","#ff3d6e"]; for (let i = 0; i < 70; i++) { const s = document.createElement("i"); s.style.left = Math.random()*100 + "%"; s.style.background = cols[i%5]; s.style.animationDelay = Math.random()*.6 + "s"; c.appendChild(s); } document.body.appendChild(c); setTimeout(() => c.remove(), 3200); }
+let AC = null; var beep = function(ok){ if (!UI.son) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime; (ok ? [880,1320] : [220,180]).forEach((f,i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? "sine" : "square"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t+i*.13); g.gain.exponentialRampToValueAtTime(.2, t+i*.13+.02); g.gain.exponentialRampToValueAtTime(.0001, t+i*.13+.22); o.connect(g).connect(AC.destination); o.start(t+i*.13); o.stop(t+i*.13+.25); }); } catch(e){} };
+function keepScroll(fn){ const y = window.scrollY; fn(); window.scrollTo(0, y); }
+function say(t){ return `<div class="say"><span class="av" aria-hidden="true">${BOSS.ini}</span><div><b class="nm">${BOSS.nom} · ${BOSS.role}</b><p>${t}</p></div></div>`; }
+const inp = (k, l, ph, max) => `<label class="f">${l}<input type="text" id="${k}" value="${esc(val(k))}"${ph ? ` placeholder="${esc(ph)}"` : ""}${max ? ` maxlength="${max}"` : ""}></label>`;
+const area = (k, l, ph, max) => `<label class="f">${l}<textarea id="${k}"${ph ? ` placeholder="${esc(ph)}"` : ""}${max ? ` maxlength="${max}"` : ""}>${esc(val(k))}</textarea></label>`;
+const ck = ([b, t]) => `<div class="${b === true ? "okm" : b === false ? "kom" : "infom"}">${b === true ? "✓ " : b === false ? "✗ " : "• "}${esc(t)}</div>`;
+const pick = (k, items, opts) => { opts = opts || {}; const sel = lst(S.v, k);
+  return `<div class="opts${opts.col ? " col" : ""}">${items.map(it => { const n = Array.isArray(it) ? it[0] : it, on = opts.multi ? sel.includes(n) : val(k) === n; return `<button data-pick="${k}|${opts.multi || 0}|${esc(n)}" aria-pressed="${on}">${Array.isArray(it) && it[1] ? it[1] + " " : ""}${esc(n)}</button>`; }).join("")}</div>`; };
+const mi = id => MISSIONS.find(m => m.id === id);
+
+/* ---------- le pot Tonic (SVG) ---------- */
+function tonicSVG(o){ o = o || {}; const th = THEMES[o.theme || val("fl_theme") || "Tonic"], c1 = th[0], c2 = th[1];
+  return `<svg viewBox="0 0 200 200" width="${o.w || 160}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le pot à crayons Tonic">
+   <rect x="38" y="16" width="10" height="70" rx="3" fill="#ffd23f" stroke="#1d2433" stroke-width="3" transform="rotate(-10 43 50)"/><path d="M36 14 l7 -12 l7 12z" fill="#f4c99b" stroke="#1d2433" stroke-width="2.5" transform="rotate(-10 43 50)"/>
+   <rect x="66" y="8" width="10" height="70" rx="3" fill="#2ec4f1" stroke="#1d2433" stroke-width="3"/><path d="M66 8 l5 -10 l5 10z" fill="#f4c99b" stroke="#1d2433" stroke-width="2.5"/>
+   <path d="M118 30 l18 -20 l6 6 l-18 22z" fill="#c0c7d6" stroke="#1d2433" stroke-width="3"/><circle cx="114" cy="40" r="8" fill="none" stroke="#e30613" stroke-width="4"/><circle cx="128" cy="44" r="8" fill="none" stroke="#e30613" stroke-width="4"/>
+   <rect x="20" y="60" width="78" height="128" rx="10" fill="${c1}" stroke="#1d2433" stroke-width="4"/><rect x="102" y="100" width="78" height="88" rx="10" fill="${c2}" stroke="#1d2433" stroke-width="4"/>
+   <rect x="102" y="58" width="36" height="40" rx="8" fill="${c2}" stroke="#1d2433" stroke-width="3" opacity=".9"/><rect x="142" y="70" width="38" height="28" rx="8" fill="${c1}" stroke="#1d2433" stroke-width="3" opacity=".9"/>
+   <path d="M28 70 q6 40 0 108" stroke="#fff" stroke-width="5" opacity=".4" fill="none" stroke-linecap="round"/>
+   ${o.face === false ? "" : `<ellipse class="eye" cx="46" cy="118" rx="11" ry="13" fill="#fff" stroke="#1d2433" stroke-width="3"/><ellipse class="eye" cx="74" cy="118" rx="11" ry="13" fill="#fff" stroke="#1d2433" stroke-width="3"/><g class="pup"><circle cx="46" cy="120" r="5.5" fill="#1d2433"/><circle cx="74" cy="120" r="5.5" fill="#1d2433"/><circle cx="48" cy="117" r="1.8" fill="#fff"/><circle cx="76" cy="117" r="1.8" fill="#fff"/></g><path d="M48 146 q12 12 24 0 z" fill="#1d2433"/><ellipse cx="36" cy="138" rx="5" ry="3" fill="#ff8ab0" opacity=".8"/><ellipse cx="84" cy="138" rx="5" ry="3" fill="#ff8ab0" opacity=".8"/>`}
+   <text x="141" y="152" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="17" fill="${th[2] === "#ffffff" ? "#fff" : "#1d2433"}">TONIC</text></svg>`; }
+
+
+/* ---------- aides graduées ---------- */
+const HELP_LV = ["💡 Une petite aide","🔄 Explique-moi autrement","🙋 Aide-moi","🆘 J'ai encore besoin d'aide"];
+const HELP = {
+ m1:["Commence par le premier lien : il répond à presque la moitié de la fiche. Lis d'abord les titres, puis cherche les mots-clés (fondateur, création, magasins, franchise).",
+  "Imagine que tu présentes Bureau Vallée à un copain qui ne connaît pas : <b>qui</b> l'a créé ? <b>quand</b> ? c'est <b>grand</b> comment (magasins, salariés) ? on y <b>vend</b> quoi ? on y <b>fait</b> quoi pour la planète ? Chaque réponse remplit une case.",
+  "<ul><li><b>Siège social</b> : cherche « siège » ou les mentions légales du site, ou un dossier de presse.</li><li><b>Taille</b> : nombre de magasins + salariés + chiffre d'affaires, avec l'année.</li><li><b>Développement durable</b> : cherche « cartouches », « recyclage », « vrac ».</li><li><b>Franchise</b> : regarde l'affiche « La franchise » dans les fiches méthode.</li><li><b>Au téléphone</b> : Bonjour + ton prénom + Bureau Vallée Pont-à-Mousson + pourquoi tu appelles + 2 atouts.</li></ul>",
+  "<p>Exemple avec une autre enseigne inventée :</p><div class='ex'><b>Raison sociale :</b> Papeterie Martin SAS · <b>Fondateur :</b> Paul Martin · <b>Création :</b> 2004 · <b>Taille :</b> 12 magasins, 80 salariés, 9 M€ de CA (2024) · <b>Développement durable :</b> reprise des stylos usagés.<br><b>Au téléphone :</b> « Bonjour Madame, Lou de la Papeterie Martin à Nancy. Nous livrons les fournitures des professionnels en 24 h, à prix réduits toute l'année. Je vous appelle pour vous présenter notre nouveauté. »</div><p>Fais pareil pour Bureau Vallée avec tes recherches !</p>"],
+ m2:["Calcule tout pour <b>UN seul pot</b>. Ensuite, tu avances ligne par ligne : chaque résultat sert à la ligne suivante.",
+  "Pense à une livraison de pizzas : 3 € de livraison pour 100 pizzas, ça fait combien par pizza ? C'est pareil pour nos pots ! Et « 0,41 % », ça veut dire 0,41 € pour 100 € : on multiplie par 0,41 et on divise par 100.",
+  "<ul><li>Transport par pot = 3 ÷ 100</li><li>Distribution = 4,83 × 0,41 ÷ 100</li><li>Coût de revient = prix d'achat + transport + distribution</li><li>PV TTC = coût de revient × 1,45</li><li>PV HT = PV TTC ÷ 1,20 (car la TVA est de 20 %)</li></ul><p>Arrondis au centime (2 chiffres après la virgule).</p>",
+  "<p>Exemple avec d'autres nombres : un stylo acheté 2,00 €, 5 € de transport pour 100 stylos, 1 % de frais, coefficient 1,5.</p><div class='ex'>Transport : 5 ÷ 100 = 0,05 € · Frais : 2,00 × 1 ÷ 100 = 0,02 € · Coût de revient : 2,00 + 0,05 + 0,02 = 2,07 € · PV TTC : 2,07 × 1,5 = 3,11 € · PV HT : 3,11 ÷ 1,20 = 2,59 €</div><p>Refais exactement les mêmes étapes avec les nombres du Tonic !</p>"],
+ m3:["Les deux colonnes données sont des <b>nombres de personnes</b>. Première étape : transforme chaque nombre en % des 180 personnes interrogées.",
+  "Plus le prix <b>monte</b>, plus il y a de clients qui trouvent ça trop cher : on additionne les % « trop cher » <b>en descendant</b>. Plus le prix <b>baisse</b>, plus les clients doutent de la qualité : on additionne les % « mauvaise qualité » <b>en remontant</b>. Ceux qui restent achèteraient !",
+  "<ul><li>% = nb ÷ 180 × 100 (ex. : 6 ÷ 180 × 100 = 3,33)</li><li>A = le % de la ligne + le A de la ligne du dessus</li><li>B = le % de la ligne + le B de la ligne du dessous (commence par le bas : 6,90 €)</li><li>Acheteurs = 100 − A − B</li><li>Prix psychologique = la ligne où les acheteurs sont les plus nombreux</li></ul>",
+  "<p>Exemple avec une mini-enquête de 20 personnes et 3 prix :</p><div class='tw'><table><tr><th>Prix</th><th>Trop cher</th><th>%</th><th>A</th><th>Mauvaise qualité</th><th>%</th><th>B</th><th>Acheteurs</th></tr><tr><td>2 €</td><td>0</td><td>0</td><td>0</td><td>6</td><td>30</td><td>40</td><td>60</td></tr><tr><td>3 €</td><td>4</td><td>20</td><td>20</td><td>2</td><td>10</td><td>10</td><td><b>70</b></td></tr><tr><td>4 €</td><td>16</td><td>80</td><td>100</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div><p>Ici, le prix psychologique est 3 € (70 % d'acheteurs). À toi avec le Tonic !</p>"],
+ m4:["Écrémage = on se place <b>au-dessus</b> des concurrents. Repère d'abord le concurrent le plus cher.",
+  "Pense à une marque de baskets haut de gamme : elle est plus chère, mais elle offre plus (qualité, image, services). Bureau Vallée fait pareil avec ses services : on peut être un peu plus cher… mais pas trop, sinon le client part.",
+  "<ul><li>Sur un site, le prix est souvent TTC : prix HT = prix TTC ÷ 1,20.</li><li>Compare des produits proches (pot ou organiseur à compartiments).</li><li>Pour le prix final, regarde ton tableau : que donnent les 3 méthodes ?</li><li>Mail : objet · « Monsieur Pial, » · contexte · résultats · ta proposition · formule de politesse · signature.</li></ul>",
+  "<p>Exemple de mail pour un autre produit :</p><div class='ex'><b>Objet :</b> Proposition de prix · agenda 2027<br>Monsieur Pial,<br>Suite à votre demande, j'ai étudié le prix de l'agenda 2027. Par les coûts, j'obtiens 8,20 € HT ; le prix psychologique est de 8,50 € HT ; nos concurrents le vendent entre 7,90 € et 8,30 € HT. Avec notre politique d'écrémage, je propose 8,50 € HT, soit 10,20 € TTC.<br>Je reste à votre disposition pour en parler.<br>Cordialement,<br>Lou Martin, stagiaire pôle pro</div>"],
+ m5:["Une opération promo, c'est 4 choix : <b>la cible</b> (à qui ?), <b>l'offre</b> (quoi ?), <b>le matériel</b> (avec quoi ?), <b>la communication</b> (comment on le fait savoir ?).",
+  "Mets-toi à la place de la secrétaire d'un cabinet médical : qu'est-ce qui lui donnerait envie de commander le Tonic ? Une réduction ? Un échantillon pour essayer ? Et comment aimerait-elle être prévenue : un mail, la visite du commercial ?",
+  "<ul><li>Prix promo −15 % = prix × 0,85 (ou prix − prix × 15 ÷ 100).</li><li>Matériel : ce que le commercial emporte dans sa sacoche pour la visite.</li><li>Communication : comment le client apprend l'existence de l'offre.</li><li>Flyer : transforme une caractéristique en bénéfice : « 4 compartiments » → « tout est rangé, vous gagnez du temps ».</li></ul>",
+  "<p>Exemple pour un autre produit (agenda 2027, cible : agences immobilières) :</p><div class='ex'><b>Offre :</b> 1 agenda offert pour 10 achetés · <b>Matériel :</b> échantillon, catalogue, bons de commande · <b>Communication :</b> mailing puis appel avant la visite · <b>Pourquoi :</b> les agences équipent toute l'équipe en même temps, l'offre par quantité leur parle.</div>"]};
+function helpHTML(id){ const n = +val("help_"+id) || 0, H = HELP[id];
+  return `<div class="card helpcard"><h2>🛟 Besoin d'aide ?</h2><p class="small">Les aides arrivent une par une : essaie d'abord avec la première !</p>${H.slice(0, n).map((h,i) => `<div class="hbox h${i+1}${i === n-1 ? " new" : ""}"><b>${HELP_LV[i]}</b><div>${h}</div></div>`).join("")}${n < 4 ? `<button class="btn hbtn h${n+1}" data-help="${id}">${HELP_LV[n]}</button>` : `<p class="small">Toujours bloqué(e) ? Lève la main, ta professeure arrive ! ✋</p>`}</div>`; }
+
+/* ---------- vues ---------- */
+function points(){ let t = 0; MISSIONS.forEach(m => { if (S.done[m.id]) t += 100; }); if (MISSIONS.every(m => S.done[m.id])) t += 100; if (QFR.every((q,i) => val("qf"+i) === (q[1] ? "vrai" : "faux"))) t += 20; return t; }
+function rank(t){ return t >= 550 ? "Commercial(e) de l'année" : t >= 400 ? "Commercial(e) confirmé(e)" : t >= 200 ? "Commercial(e) junior" : t >= 100 ? "Stagiaire prometteur(se)" : "Stagiaire"; }
+function renderNav(){ $("nav").innerHTML = [["home","Mon planning"]].concat(MISSIONS.map(m => [m.id, `${m.ic} ${m.court}${S.done[m.id] ? ' <span class="ok">✓</span>' : ""}`]), [["res","Fiches méthode"],["dossier","Mon dossier"]]).map(x => `<button data-view="${x[0]}" aria-current="${S.view === x[0]}">${x[1]}</button>`).join(""); $("score").textContent = points() + " 📎"; }
+var viewHome = function(){ const t = "Lance le pot Tonic !".split(" ").map((w,k) => `<span class="mot">${w.split("").map((c,i) => `<span style="animation-delay:${(k*5+i)*.06}s">${c}</span>`).join("")}</span>`).join(" ");
+  return `<div class="stack"><div class="hero"><div class="big">${tonicSVG({w:170})}</div><div><span class="eyebrow" style="color:#fff">Bureau Vallée Pont-à-Mousson · Pôle commercial pro</span><h1>${t}</h1><p>Fiche entreprise, trois méthodes de fixation du prix, prix final et opération promotionnelle : 5 post-its pour lancer une nouvelle référence.</p><div class="row" style="margin-top:.8rem"><button class="btn acc" data-view="${(MISSIONS.find(m => !S.done[m.id]) || MISSIONS[4]).id}">C'est parti ! 🚀</button><span class="pill">${points()} 📎 · ${rank(points())}</span></div>${heroBy()}</div></div>
+  ${tourneeHTML()}
+  ${say("Bonjour et bienvenue ! Je suis " + BOSS.nom + ", responsable commercial de Bureau Vallée Pont-à-Mousson. Tu rejoins notre pôle pro : nous visitons les entreprises, les écoles et les collectivités du Val de Lorraine. Tu vas m'aider à lancer notre nouvelle référence, le pot à crayons « Tonic ». Mes post-its sont collés ci-dessous, fais-les dans l'ordre. Chaque mission validée te rapporte 100 trombones 📎.")}
+  <div class="card"><h2>Ma carte de stagiaire</h2><div class="row"><label class="f" style="flex:2;min-width:220px">Prénom et nom<input type="text" id="eleve" value="${esc(val("eleve"))}"></label><label class="f" style="flex:1;min-width:140px">Classe<input type="text" id="classe" value="${esc(val("classe"))}" placeholder="TMCVB"></label></div><p class="small">Ton travail s'enregistre dans ce navigateur. Avant de quitter ton poste de travail, va dans « Mon dossier » et clique sur « Enregistrer mon travail ».</p></div>
+  <div class="vise"><span class="eyebrow">Problématique</span><span class="pb">Comment fixer le prix d'une nouvelle référence et la valoriser auprès de nos clients professionnels ?</span></div>
+  <h2 style="margin:.4rem 0 0">Les post-its de ${BOSS.court}</h2>
+  <div class="plan">${MISSIONS.map((m,i) => `<div class="postit ${S.done[m.id] ? "done" : ""}" data-view="${m.id}" role="button" tabindex="0"><span class="st">${S.done[m.id] ? "✓ MISSION VALIDÉE" : "POST-IT " + (i+1)} · ${m.modal}</span><b>${m.ic} ${m.titre}</b><span>${m.pb}</span>${S.done[m.id] ? '<span><span class="stamp">FAIT</span></span>' : ""}</div>`).join("")}</div>
+  <div class="card"><h2>Tâches et compétences du référentiel</h2><div class="tw"><table><thead><tr><th>Post-it</th><th>Tâche</th><th>Compétence(s)</th></tr></thead><tbody>${MISSIONS.map((m,i) => `<tr><td>${i+1} · ${m.titre}</td><td>${m.tache}</td><td class="small">${[...new Set(m.ind.flatMap(t => t[2]))].map(c => COMP[c] + " (" + COMP_BLOC[c] + ")").join("<br>")}</td></tr>`).join("")}</tbody></table></div><p class="small">Référentiel du bac pro Métiers du commerce et de la vente, option B. Les méthodes de fixation des prix et les calculs commerciaux sont des savoirs associés de la veille commerciale (« Les prix et les marges »).</p></div></div>`; };
+function head(m, i){ const comps = [...new Set(m.ind.flatMap(t => t[2]))];
+  return `<span class="eyebrow">Post-it ${i+1} sur ${MISSIONS.length}</span><h1><span class="emo">${m.ic}</span> ${m.titre}</h1><div class="chips"><span>${m.modal}</span></div><div class="postit"><b>${BOSS.court} :</b> ${m.postit}</div>
+  <div class="vise"><span class="eyebrow">Problématique</span><span class="pb">${m.pb}</span><b>Tâche :</b> ${m.tache}<br><b>Compétence${comps.length > 1 ? "s" : ""} :</b><ul>${comps.map(c => `<li>${COMP[c]} <span class="small">(${COMP_BLOC[c]})</span></li>`).join("")}</ul></div>`; }
+function evalHTML(m){ return `<div class="card"><h2>📊 Mon auto-évaluation</h2><p class="small">Pour chaque tâche, lis le critère et les indicateurs, puis clique honnêtement sur le niveau atteint. Tes tâches évaluées permettent de valider tes compétences.</p>${m.ind.map((t,i) => { const id = m.id+"-"+i; return `<div class="ind"><b>Tâche évaluée :</b> ${t[0]}<span class="crit"><b>Critère :</b> ${t[3]}</span><span class="crit"><b>Indicateurs :</b> ${t[4]}</span><span class="small">Valide : ${t[2].map(c => COMP[c]).join(" · ")}</span><div class="lv" role="radiogroup" aria-label="${esc(t[0])}">${LV.map((l,j) => `<label class="l${j+1}"><input type="radio" name="g|${id}" value="${j+1}" ${S.g[id] == j+1 ? "checked" : ""}><span><b>${l}</b><br>${t[1][j]}</span></label>`).join("")}</div></div>`; }).join("")}</div>`; }
+const m2ok = (V, r) => near(num(V[r[0]]), r[2], r[3]);
+const m3cell = (V, k, i) => near(num(V["e_"+k+i]), ENQ[i][k], .06);
+const m3all = V => ENQ.every((_,i) => ["cc","ap","cd","bp","ach"].every(k => m3cell(V, k, i)));
+const priceFinal = V => num(V.p_final);
+function missing(m, V, G){ V = V || S.v; G = G || S.g; const t = k => (V[k] || "").trim(), out = [];
+  if (m.id === "m1") { const n = FICHE.filter(f => !t(f[0])).length; if (n) out.push(n + " rubrique(s) de la fiche"); if (!/https?:\/\//.test(t("f_src"))) out.push("le lien de ta source"); if (QFR.some((_,i) => !V["qf"+i])) out.push("le quiz franchise"); if (!t("pitch")) out.push("ta présentation au téléphone"); }
+  if (m.id === "m2") { if (M2ROWS.some(r => !m2ok(V, r))) out.push("des calculs justes (bouton Vérifier)"); if (!t("m2_txt")) out.push("ta conclusion"); }
+  if (m.id === "m3") { if (!m3all(V)) out.push("un tableau d'enquête juste"); if (num(V.psy) !== PSY) out.push("le prix psychologique"); if (!t("m3_txt")) out.push("ton explication"); }
+  if (m.id === "m4") { for (let i = 0; i < 2; i++) if (!/https?:\/\//.test(t("r"+i+"l")) || !t("r"+i+"p")) out.push("ton relevé " + (i+1)); if (V.pol !== "Écrémage") out.push("la bonne politique de prix"); if (!(num(V.p_conc) > CMAX)) out.push("un prix d'écrémage"); if (!isFinite(priceFinal(V))) out.push("ton prix final"); if (!t("mail_obj") || !t("mail_txt")) out.push("ton mail à M. Pial"); }
+  if (m.id === "m5") { if (!V.cible) out.push("la cible"); if (!V.promo_off) out.push("l'offre"); if (V.promo_type === "Par le prix" && !near(num(V.p_promo), promoPrice(V), .011)) out.push("un prix promotionnel juste"); if (lst(V,"mat").length < 3) out.push("3 matériels"); if (lst(V,"com").length < 2) out.push("2 moyens de communication"); if (!t("m5_why")) out.push("la justification"); if (!t("fl_acc") || !t("fl_ben") || !t("fl_cta")) out.push("ton flyer"); }
+  if (m.ind.some((_,i) => !G[m.id+"-"+i])) out.push("ton auto-évaluation");
+  return out; }
+function validHTML(m){ if (S.done[m.id]) return `<div class="valid ok" id="valid-${m.id}"><b>Mission validée · +100 📎</b><span><b>${BOSS.court} :</b> « Parfait, merci ! On en parle à la correction. »</span><span class="tampon" aria-hidden="true">VALIDÉ</span></div>`;
+  const miss = missing(m); return `<div class="valid" id="valid-${m.id}"><b>Récompense : 100 trombones 📎</b><span class="small">${miss.length ? "Il te reste : " + esc(miss.slice(0,5).join(" · ")) + (miss.length > 5 ? "…" : "") : "Tout est prêt : valide ta mission !"}</span><div><button class="btn acc" data-valid="${m.id}" ${miss.length ? "disabled" : ""}>Valider ma mission</button></div></div>`; }
+function footer(m, i){ const nx = MISSIONS[i+1]; return `${validHTML(m)}<div class="row"><button class="btn" data-pdf="${m.id}">Enregistrer cette mission en PDF</button>${nx ? `<button class="btn alt" data-view="${nx.id}">Post-it suivant ${nx.ic}</button>` : `<button class="btn alt" data-view="dossier">Mon dossier</button>`}</div><p class="small">Dans la fenêtre qui s'ouvre, choisis « Enregistrer au format PDF ».</p>`; }
+
+function viewM1(){ const m = mi("m1"), sc = QFR.filter((q,i) => val("qf"+i) === (q[1] ? "vrai" : "faux")).length;
+  return `<div class="stack">${head(m, 0)}
+  <div class="card"><h2>1 · 🔎 Mes sources</h2><p class="small">Commence par ces liens, puis complète avec tes propres recherches (préfère les informations récentes et note la date).</p><div class="links">${LINKS.map(l => `<a class="lnk" href="${l[1]}" target="_blank" rel="noopener">🔗 ${l[0]}</a>`).join("")}</div>${inp("f_src","Le lien de la source la plus utile que j'ai trouvée","https://…")}</div>
+  <div class="card"><h2>2 · 🪪 La fiche d'identité de l'entreprise</h2><div class="idcard"><div class="idhead"><span class="idlogo">BV</span><div><b>FICHE D'IDENTITÉ</b><span>Bureau Vallée · document interne du pôle pro</span></div></div><div id="fichep">${ficheProg()}</div><div class="idgrid">${FICHE.map(f => `<label class="f${f[0] === "f_prod" || f[0] === "f_autre" || f[0] === "f_fr" ? " wide" : ""}">${f[1]}<textarea id="${f[0]}" rows="2">${esc(val(f[0]))}</textarea></label>`).join("")}</div></div></div>
+  <div class="card"><h2>3 · 🤝 La franchise : vrai ou faux ?</h2><p class="small">5 sur 5 = 20 trombones bonus !</p>
+   ${QFR.map((q,i) => { const v = val("qf"+i), good = q[1] ? "vrai" : "faux"; return `<div class="qi"><p class="qq">${i+1}. ${esc(q[0])}</p><div class="opts">${["vrai","faux"].map(o => `<button data-qf="${i}|${o}" aria-pressed="${v === o}" ${v ? "disabled" : ""} class="${v ? (o === good ? "good" : v === o ? "bad" : "") : ""}">${o === "vrai" ? "👍 Vrai" : "👎 Faux"}</button>`).join("")}</div>${v ? `<p class="why ${v === good ? "ok" : "ko"}">${v === good ? "Bravo ! " : "Raté : "}${esc(q[2])}</p>` : ""}</div>`; }).join("")}<p class="score2">Score : ${sc} / ${QFR.length}</p></div>
+  <div class="card"><h2>4 · ☎️ Ma présentation au téléphone</h2>${say("Quand tu appelles un client pro pour prendre rendez-vous, tu as 15 secondes pour présenter l'entreprise. Prépare ta phrase avec deux atouts de Bureau Vallée.")}
+   <div class="phone"><div class="ph-top">📞 Appel sortant · Un cabinet médical de Pont-à-Mousson</div>${area("pitch","Ce que je dis","Bonjour, [prénom] de Bureau Vallée Pont-à-Mousson…",400)}</div></div>
+  ${helpHTML("m1")}${evalHTML(m)}${footer(m, 0)}</div>`; }
+function viewM2(){ const m = mi("m2"), chk = val("m2_c");
+  return `<div class="stack">${head(m, 1)}
+  <div class="card"><h2>Les informations de ${BOSS.court}</h2><div class="memo"><b>📌 Mémo · Pot à crayons Tonic</b><ul><li>Nous achetons le pot <b>4,83 € HT</b> à notre fabricant.</li><li>Frais de transport : <b>3 € pour 100 pots</b>.</li><li>Frais de distribution : <b>0,41 % du prix d'achat</b>.</li><li>Nous appliquons un <b>coefficient multiplicateur de 1,45</b> sur le coût de revient pour obtenir le prix de vente TTC.</li><li>TVA : taux normal.</li></ul></div></div>
+  <div class="card"><h2>🧮 Ma fiche de calcul</h2><p class="small">Écris le détail de ton calcul, puis le résultat (arrondi au centime), et clique sur Vérifier.</p>
+   <div class="tw"><table class="calc"><thead><tr><th>Élément</th><th>Calcul</th><th>Résultat</th>${chk ? "<th></th>" : ""}</tr></thead><tbody>${M2ROWS.map(r => `<tr><th>${r[1]}</th><td><input type="text" id="${r[0]}_x" value="${esc(val(r[0]+"_x"))}" aria-label="Calcul ${r[1]}"></td><td><input type="text" inputmode="decimal" id="${r[0]}" value="${esc(val(r[0]))}" aria-label="${r[1]}"></td>${chk ? `<td>${m2ok(S.v, r) ? "✅" : "❌"}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+   <button class="btn" data-chk="m2">Vérifier mes calculs</button>${chk ? `<p class="${M2ROWS.every(r => m2ok(S.v, r)) ? "okm" : "infom"}">${M2ROWS.filter(r => m2ok(S.v, r)).length} / ${M2ROWS.length} résultats justes</p>` : ""}${chk && M2ROWS.every(r => m2ok(S.v, r)) ? prixHTML() : ""}
+   ${area("m2_txt","Ma conclusion : selon la méthode des coûts, le prix de vente HT serait de…")}</div>
+  ${helpHTML("m2")}${evalHTML(m)}${footer(m, 1)}</div>`; }
+function chartSVG(V, sel){ const W = 560, H = 260, x = i => 50 + i*52, y = v => 220 - v/80*190, okAll = m3all(V);
+  const pts = ENQ.map((r,i) => [x(i), y(r.ach)]);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Courbe des acheteurs potentiels"><rect width="${W}" height="${H}" rx="14" fill="#fff"/>${[0,20,40,60,80].map(v => `<line x1="40" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="34" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#777">${v}</text>`).join("")}
+   ${okAll ? `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#7b2ff7" stroke-width="4" stroke-linejoin="round" class="draw"/>` : ""}
+   ${ENQ.map((r,i) => `<g>${okAll ? `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${sel === r.p ? 11 : 7}" fill="${sel === r.p ? (r.p === PSY ? "#00b39b" : "#e30613") : "#ffd23f"}" stroke="#1d2433" stroke-width="2.5" data-psy="${r.p}" style="cursor:pointer"/>` : ""}<text x="${x(i)}" y="246" font-size="11" text-anchor="middle" fill="#1d2433">${fr(r.p,2)}</text></g>`).join("")}
+   <text x="${W-14}" y="16" font-size="11" text-anchor="end" fill="#7b2ff7" font-weight="700">acheteurs potentiels (%)</text>${okAll ? "" : `<text x="${W/2}" y="120" text-anchor="middle" font-size="15" fill="#999">La courbe se trace quand ton tableau est juste</text>`}</svg>`; }
+function viewM3(){ const m = mi("m3"), chk = val("m3_c"), cell = (k, i, ph) => { const ok = chk ? m3cell(S.v, k, i) : null; return `<td><input type="text" inputmode="decimal" class="${ok === true ? "cok" : ok === false ? "cko" : ""}" id="e_${k}${i}" value="${esc(val("e_"+k+i))}" aria-label="${ph} à ${fr(PRIX[i],2)} €"></td>`; };
+  return `<div class="stack">${head(m, 2)}
+  <div class="card"><h2>1 · 📬 Les résultats de l'enquête (180 clients potentiels)</h2><p class="small">Méthode expliquée dans la fiche « Le prix psychologique » et dans la présentation : <a href="https://view.genial.ly/5db297bfb301300f78437dc6/guide-le-prix-psychologique" target="_blank" rel="noopener">guide du prix psychologique</a>. Tous les résultats sont en %, arrondis à 0,01.</p>
+   <div class="tw"><table class="enq2"><thead><tr><th>Prix HT proposé</th><th>Prix trop élevé (nb de personnes)</th><th>En % (nb ÷ 180 × 100)</th><th>A · % cumul croissant</th><th>Mauvaise qualité (nb de personnes)</th><th>En % (nb ÷ 180 × 100)</th><th>B · % cumul décroissant</th><th>Acheteurs potentiels (%) = 100 − A − B</th></tr></thead>
+   <tbody>${ENQ.map((r,i) => `<tr><th>${fr(r.p,2)} €</th><td class="giv">${CHER[i]}</td>${cell("cc",i,"Pourcentage trop cher")}${cell("ap",i,"A % cumul croissant")}<td class="giv">${MQ[i]}</td>${cell("cd",i,"Pourcentage mauvaise qualité")}${cell("bp",i,"B % cumul décroissant")}${cell("ach",i,"Acheteurs potentiels en %")}</tr>`).join("")}<tr><th>Total</th><td class="giv">${NTOT}</td><td colspan="2"></td><td class="giv">${NTOT}</td><td colspan="3"></td></tr></tbody></table></div>
+   <button class="btn" data-chk="m3">Vérifier mon tableau</button>${chk ? `<p class="${m3all(S.v) ? "okm" : "infom"}">${ENQ.reduce((t,_,i) => t + ["cc","ap","cd","bp","ach"].filter(k => m3cell(S.v, k, i)).length, 0)} / 50 cases justes</p>` : ""}</div>
+  <div class="card"><h2>2 · 📈 La courbe des acheteurs potentiels</h2><p class="small">Quand ton tableau est juste, la courbe se trace. Clique sur le point qui correspond au prix psychologique.</p><div id="chart">${chartSVG(S.v, num(val("psy")))}</div>
+   ${val("psy") ? ck([num(val("psy")) === PSY, num(val("psy")) === PSY ? "Bien vu : c'est le prix qui réunit le plus d'acheteurs potentiels !" : "Ce n'est pas le prix avec le plus d'acheteurs potentiels."]) : ""}
+   ${area("m3_txt","J'explique à M. Pial : selon la méthode de la demande, le prix de vente HT serait de… car…")}</div>
+  ${helpHTML("m3")}${evalHTML(m)}${footer(m, 2)}</div>`; }
+function m4Live(){ const pc = num(val("p_conc")), rows = CONC.concat([0,1].map(i => [val("r"+i+"n") || "Mon relevé " + (i+1), num(val("r"+i+"p"))])).filter(r => isFinite(r[1])), mx = Math.max(...rows.map(r => r[1]), isFinite(pc) ? pc : 0, 1), mn = Math.min(...rows.map(r => r[1]), isFinite(pc) ? pc : 99) - .3;
+  const bar = (n, p, col) => `<div class="bar"><span>${esc(n)}</span><i style="width:${Math.max(4, (p-mn)/(mx-mn)*100)}%;background:${col}"></i><b>${eur(p)}</b></div>`;
+  return `${isFinite(pc) ? ck([pc > CMAX, pc > CMAX ? (pc > 6.5 ? "Au-dessus des concurrents… mais attention : un écart trop grand peut faire fuir les clients." : "Oui : légèrement au-dessus du concurrent le plus cher, justifié par nos services.") : "Avec l'écrémage, le prix doit être au-dessus du concurrent le plus cher (" + eur(CMAX) + ")."]) : ""}
+   <div class="bars">${rows.map((r,i) => bar(r[0], r[1], i < 4 ? "#9aa5c4" : "#00b39b")).join("")}${isFinite(pc) ? bar("Bureau Vallée (proposé)", pc, "#e30613") : ""}</div>`; }
+function m4Syn(){ return `<div class="tw"><table><thead><tr><th>Méthode</th><th>Prix HT obtenu</th></tr></thead><tbody><tr><td>Par les coûts (post-it 2)</td><td>${esc(val("a_ht") || "—")} €</td></tr><tr><td>Par la demande, prix psychologique (post-it 3)</td><td>${esc(val("psy") ? fr(num(val("psy")),2) : "—")} €</td></tr><tr><td>Par la concurrence (écrémage)</td><td>${esc(val("p_conc") || "—")} €</td></tr></tbody></table></div>`; }
+function viewM4(){ const m = mi("m4");
+  return `<div class="stack">${head(m, 3)}
+  <div class="card"><h2>1 · 📋 Le relevé de prix de nos commerciaux</h2><div class="tw"><table><thead><tr><th>Bureau Vallée</th>${CONC.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody><tr><td><b>?</b></td>${CONC.map(c => `<td>${eur(c[1])} HT</td>`).join("")}</tr></tbody></table></div>
+   <h3>Mes 2 relevés sur internet</h3><p class="small">Cherche un pot ou un organiseur de bureau à compartiments chez un concurrent (vente en ligne de fournitures de bureau, grande surface, papeterie…). Note le prix HT (prix TTC ÷ 1,20).</p>
+   ${[0,1].map(i => `<div class="grid3">${inp("r"+i+"n","Enseigne")}${inp("r"+i+"x","Produit relevé")}${inp("r"+i+"p","Prix HT (€)")}${inp("r"+i+"l","Lien","https://…")}</div>`).join("")}</div>
+  <div class="card"><h2>2 · ⚖️ Notre politique de prix</h2><p>${BOSS.court} : « Nous nous différencions avec de nombreux services. » Quelle politique de prix applique-t-on ?</p>
+   <div class="opts col">${POLS.map(p => `<button data-set="pol|${p[0]}" aria-pressed="${val("pol") === p[0]}" class="${val("pol") ? (p[0] === "Écrémage" ? "good" : val("pol") === p[0] ? "bad" : "") : ""}"><b>${p[0]}</b> · ${p[1]}</button>`).join("")}</div>
+   ${inp("p_conc","Avec cette politique, je propose un prix HT de (€)")}<div id="m4live">${m4Live()}</div></div>
+  <div class="card"><h2>3 · 🏁 Ma synthèse des trois méthodes</h2><div id="m4syn">${m4Syn()}</div>
+   ${inp("p_final","Le prix de vente HT que je retiens (€)")}<div id="m4fin">${isFinite(priceFinal(S.v)) ? `<p class="infom">Soit ${eur(priceFinal(S.v) * 1.2)} TTC pour nos clients.</p>` : ""}</div></div>
+  <div class="card"><h2>4 · 📧 Mon mail à ${BOSS.court}</h2><div class="mail"><div class="mail-h"><span><b>De :</b> ${esc(val("eleve") || "stagiaire")} · pôle pro</span><span><b>À :</b> M. Pial, responsable commercial</span>${inp("mail_obj","Objet","Prix de vente du pot Tonic",80)}</div>${area("mail_txt","Message","Monsieur Pial,\n\n…",1200)}</div></div>
+  ${helpHTML("m4")}${evalHTML(m)}${footer(m, 3)}</div>`; }
+function promoPrice(V){ const p = priceFinal(V); return isFinite(p) ? Math.round(p * 0.85 * 100) / 100 : NaN; }
+function flyerSVG(V, big){ const th = THEMES[V.fl_theme || "Tonic"], tc = th[2] === "#ffffff" ? "#ffffff" : "#1d2433", p = priceFinal(V), off = V.promo_off || "Ton offre", wrap = (t, n) => { const w = String(t || "").split(" "), L = [""]; w.forEach(x => { if ((L[L.length-1] + " " + x).trim().length > n) L.push(x); else L[L.length-1] = (L[L.length-1] + " " + x).trim(); }); return L; };
+  return `<svg viewBox="0 0 420 594" xmlns="http://www.w3.org/2000/svg" width="${big ? 840 : "100%"}"${big ? ' height="1188"' : ""}><defs><linearGradient id="flg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${th[0]}"/><stop offset="1" stop-color="${th[1]}"/></linearGradient></defs><rect width="420" height="594" fill="url(#flg)"/>
+   <circle cx="380" cy="40" r="90" fill="#fff" opacity=".15"/><circle cx="20" cy="560" r="70" fill="#fff" opacity=".15"/>
+   <rect x="20" y="18" width="190" height="34" rx="8" fill="#fff"/><text x="115" y="41" text-anchor="middle" font-family="Arial Black,Arial" font-size="16" fill="#e30613">BUREAU VALLÉE</text><text x="220" y="41" font-family="Arial" font-weight="700" font-size="14" fill="${tc}">Pont-à-Mousson · pôle pro</text>
+   ${wrap(V.fl_acc || "Ton accroche ici", 20).slice(0,2).map((l,i) => `<text x="210" y="${100 + i*34}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="28" fill="${tc}">${esc(l)}</text>`).join("")}
+   <g transform="translate(110 160)">${tonicSVG({w:200, face:false, theme:V.fl_theme}).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
+   <rect x="30" y="372" width="360" height="${30 + wrap(V.fl_ben, 46).slice(0,3).length*18}" rx="12" fill="#fff" opacity=".92"/>${wrap(V.fl_ben || "Les bénéfices pour ton client", 46).slice(0,3).map((l,i) => `<text x="46" y="${396 + i*18}" font-family="Arial" font-size="14" fill="#1d2433">${i === 0 ? "✔ " : ""}${esc(l)}</text>`).join("")}
+   <g transform="translate(210 480) rotate(-4)"><rect x="-170" y="-30" width="340" height="60" rx="30" fill="#ffd23f" stroke="#1d2433" stroke-width="3"/>${wrap(off, 40).slice(0,2).map((l,i,a) => `<text y="${(a.length === 1 ? 6 : -4) + i*18}" text-anchor="middle" font-family="Arial Black,Arial" font-size="15" fill="#1d2433">${esc(l)}</text>`).join("")}</g>
+   <text x="210" y="540" text-anchor="middle" font-family="Arial Black,Arial" font-size="18" fill="${tc}">${isFinite(p) ? eur(p).replace(/\u00a0/g, " ") + " HT" : ""}</text>
+   <text x="210" y="572" text-anchor="middle" font-family="Arial" font-weight="700" font-size="14" fill="${tc}">${esc(V.fl_cta || "Ton appel à l'action")}</text></svg>`; }
+function viewM5(){ const m = mi("m5"), V = S.v, ty = V.promo_type, pp = promoPrice(V);
+  return `<div class="stack">${head(m, 4)}
+  <div class="card"><h2>1 · 🎯 Ma cible professionnelle</h2>${pick("cible", CIBLESB2B)}</div>
+  <div class="card"><h2>2 · 🎁 Mon offre</h2><p class="small">Retourne une famille de promotion, puis choisis l'offre.</p><div class="pfam">${Object.keys(PROMOS).map(k => `<button class="pcard ${ty === k ? "on" : ""}" data-set="promo_type|${k}"><span class="pi">${PROMOS[k][0]}</span><b>Promotion ${k.toLowerCase()}</b></button>`).join("")}</div>
+   ${ty ? `<h3>Les offres « ${ty.toLowerCase()} »</h3>${pick("promo_off", PROMOS[ty][1], {col:1})}` : ""}
+   ${ty === "Par le prix" ? `<div class="memo"><b>🧮 Calcul de l'offre de lancement -15 %</b><p class="small">À partir de ton prix final (${isFinite(priceFinal(V)) ? eur(priceFinal(V)) + " HT" : "post-it 4"}), calcule le prix promotionnel HT.</p><div class="row" style="align-items:flex-end">${inp("p_promo","Prix promotionnel HT (€)")}<button class="btn" data-chk="promo">Vérifier</button></div>${val("promo_c") ? ck([near(num(val("p_promo")), pp, .011), near(num(val("p_promo")), pp, .011) ? "Juste : " + eur(pp) + " HT." : "Prix promo = prix × (1 − 15 ÷ 100)."]) : ""}</div>` : ""}</div>
+  <div class="card"><h2>3 · 🧰 Le matériel du commercial (3 au moins)</h2>${pick("mat", MATERIEL, {multi:8})}<div class="sac" id="sac"><span class="sacic">🧳</span><span>Ma sacoche : ${lst(V,"mat").length ? lst(V,"mat").map(x => `<i title="${esc(x)}">${(MATERIEL.find(y => y[0] === x) || ["","📦"])[1]}</i>`).join("") : "vide pour l'instant"}</span></div><h2 style="margin-top:1rem">4 · 📢 La communication (2 au moins)</h2>${pick("com", COMMS, {multi:7})}${area("m5_why","Pourquoi cette offre, ce matériel et cette communication sont adaptés à ma cible ?")}</div>
+  <div class="card"><h2>5 · 🎨 Mon flyer Tonic</h2><div class="studio2"><div class="flyer" id="flyer">${flyerSVG(V)}</div><div>
+   <h3 style="margin-top:0">Style</h3><div class="opts">${Object.keys(THEMES).map(t => `<button data-set="fl_theme|${t}" aria-pressed="${(V.fl_theme || "Tonic") === t}"><span class="tdot" style="background:linear-gradient(135deg,${THEMES[t][0]},${THEMES[t][1]})"></span>${t}</button>`).join("")}</div>
+   ${inp("fl_acc","Mon accroche (40 caractères max)","Un bureau rangé, tout en gaieté !",40)}${area("fl_ben","Les bénéfices pour le client (caractéristiques → avantages)","4 compartiments modulables : chacun range ce qu'il veut…",140)}${inp("fl_cta","Mon appel à l'action","Commandez auprès de votre commercial !",50)}
+   <p class="small">L'offre et le prix se placent tout seuls. Document 3 : 4 compartiments modulables et superposables, 2 hauteurs (2 hauts pour stylos et ciseaux, 2 bas pour les petites fournitures), réf. 709.305.</p>
+   <button class="btn acc" data-flimg="1">📥 Télécharger mon flyer</button></div></div></div>
+  <div class="card"><h2>📋 Ma fiche opération (annexe 5)</h2><div class="tw"><table><tbody><tr><th>Cible</th><td>${esc(V.cible || "—")}</td></tr><tr><th>L'offre</th><td>${esc(V.promo_off || "—")}${ty === "Par le prix" && val("p_promo") ? " · " + esc(val("p_promo")) + " € HT" : ""}</td></tr><tr><th>Le matériel</th><td>${esc(lst(V,"mat").join(", ") || "—")}</td></tr><tr><th>La communication</th><td>${esc(lst(V,"com").join(", ") || "—")}</td></tr></tbody></table></div></div>
+  ${helpHTML("m5")}${evalHTML(m)}${footer(m, 4)}</div>`; }
+function viewRes(){ return `<div class="stack"><span class="eyebrow">Fiches méthode</span><h1>Les affiches du pôle pro</h1>${say("Un doute ? Les affiches sont au mur du bureau. Clique sur une affiche pour l'agrandir.")}<div class="posters">${RES.map((r,i) => `<article class="poster" tabindex="0" style="--pc:${r[3]};--rot:${[-1.5,1.2,-.8,1.6,-1.2,.9][i % 6]}deg"><span class="tape"></span><div class="pic">${r[2]}</div><span class="pnum">Affiche ${i+1}</span><h2>${r[0]}</h2><div class="pbody">${r[1]}</div></article>`).join("")}</div></div>`; }
+function compLevels(G){ const out = {}; MISSIONS.forEach(m => m.ind.forEach((t,i) => { const g = G[m.id+"-"+i]; t[2].forEach(c => { out[c] = out[c] || {s:0,n:0,t:0}; out[c].t++; if (g) { out[c].s += g; out[c].n++; } }); })); return out; }
+function compTable(G, title){ const L = compLevels(G); return `<h3>${title}</h3><div class="tw"><table><tbody>${Object.keys(L).map(c => { const o = L[c], g = o.n ? Math.round(o.s/o.n) : 0; return `<tr><td>${COMP[c]} <span class="small">· ${COMP_BLOC[c]}</span></td><td><span class="chip ${g ? "c"+g : ""}">${g ? LV[g-1] : "À évaluer"}</span></td><td class="small">${o.n} tâche(s) sur ${o.t}</td></tr>`; }).join("")}</tbody></table></div><p class="small">Le niveau d'une compétence est la moyenne de tes tâches évaluées. Ta professeure valide le niveau final.</p>`; }
+function viewDossier(){ return `<div class="stack"><span class="eyebrow">Mon dossier</span><h1>${esc(val("eleve") || "Mon dossier")}</h1>${say("Voici le bilan de ton stage au pôle pro. N'oublie pas d'enregistrer ton travail avant de quitter ton poste.")}
+  <div class="card"><h2>Ma progression</h2><p><b>${MISSIONS.filter(m => S.done[m.id]).length} mission(s) validée(s) sur ${MISSIONS.length}</b> · ${points()} 📎 · ${rank(points())}</p>${compTable(S.g, "Mes compétences")}</div>
+  <div class="card"><h2>Enregistrer et transmettre mon travail</h2><ol><li>Clique sur <b>Enregistrer mon travail</b> : un fichier à ton nom arrive dans tes téléchargements.</li><li>Dépose-le là où ta professeure l'a demandé (ENT, Padlet, clé USB).</li><li>Sur un autre ordinateur, clique sur <b>Reprendre mon travail</b>.</li></ol>
+   <div class="row"><button class="btn" id="exportS">Enregistrer mon travail</button><label class="btn alt" style="cursor:pointer">Reprendre mon travail<input type="file" accept=".json,application/json" id="importS" hidden></label><button class="btn alt" id="pdfAll">Imprimer tout mon dossier en PDF</button></div></div>
+  <div class="card"><h2>Recommencer à zéro</h2><button class="btn alt" id="resetS">Effacer toutes mes réponses</button></div></div>`; }
+
+/* ---------- résumé, contrôles ---------- */
+function summary(V, id){ const row = (a,b) => `<tr><th style="width:34%;text-transform:none">${esc(a)}</th><td>${esc(b || "—").replace(/\n/g,"<br>")}</td></tr>`, t = k => V[k] || "";
+  if (id === "m1") return `<table>${FICHE.map(f => row(f[1], t(f[0]))).join("")}${row("Source", t("f_src"))}${row("Quiz franchise", QFR.filter((q,i) => V["qf"+i] === (q[1] ? "vrai" : "faux")).length + " / 5")}${row("Présentation au téléphone", t("pitch"))}</table>`;
+  if (id === "m2") return `<table>${M2ROWS.map(r => row(r[1], (t(r[0]+"_x") ? t(r[0]+"_x") + " = " : "") + t(r[0]))).join("")}${row("Conclusion", t("m2_txt"))}</table>`;
+  if (id === "m3") return `<table><tr><th>Prix</th><th>% trop cher</th><th>A %</th><th>% mauv. qualité</th><th>B %</th><th>Acheteurs %</th></tr>${ENQ.map((r,i) => `<tr><td>${fr(r.p,2)}</td>${["cc","ap","cd","bp","ach"].map(k => `<td>${esc(t("e_"+k+i))}${m3cell(V,k,i) ? " ✓" : " ✗"}</td>`).join("")}</tr>`).join("")}</table><table>${row("Prix psychologique", t("psy"))}${row("Explication", t("m3_txt"))}</table>`;
+  if (id === "m4") return `<table>${[0,1].map(i => row("Relevé " + (i+1), [t("r"+i+"n"), t("r"+i+"x"), t("r"+i+"p") + " € HT", t("r"+i+"l")].join(" · "))).join("")}${row("Politique", t("pol"))}${row("Prix concurrence", t("p_conc"))}${row("Prix final HT", t("p_final"))}${row("Mail · objet", t("mail_obj"))}${row("Mail", t("mail_txt"))}</table>`;
+  if (id === "m5") return `<table>${row("Cible", t("cible"))}${row("Type", t("promo_type"))}${row("Offre", t("promo_off"))}${row("Prix promo", t("p_promo"))}${row("Matériel", lst(V,"mat").join(", "))}${row("Communication", lst(V,"com").join(", "))}${row("Justification", t("m5_why"))}${row("Flyer", [t("fl_acc"), t("fl_ben"), t("fl_cta")].join(" · "))}</table>`;
+  return ""; }
+/* ---------- impression, images ---------- */
+function doPrint(html, title){ $("print").innerHTML = html + `<p style="margin-top:8mm;font-size:9pt;color:#555">Créé par ${AUTEURE}, ${LYCEE}, d'après une idée de ${IDEE}</p>`; const old = document.title; document.title = title; setTimeout(() => { window.print(); setTimeout(() => document.title = old, 600); }, 250); }
+function missionPrint(V, G, m, i){ return `<h2>Post-it ${i+1} · ${m.titre}</h2><p><b>Problématique :</b> ${m.pb}<br><b>Tâche :</b> ${m.tache}</p>${m.id === "m5" ? `<div style="width:60mm">${flyerSVG(V)}</div>` : ""}${summary(V, m.id)}<table><tr><th>Tâche évaluée</th><th>Critère</th><th>Mon niveau</th></tr>${m.ind.map((t,j) => `<tr><td>${t[0]}</td><td>${t[3]}</td><td>${G[m.id+"-"+j] ? LV[G[m.id+"-"+j]-1] : "—"}</td></tr>`).join("")}</table>`; }
+function svgToPng(svg, w, h, name){ const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = name; document.body.appendChild(a); a.click(); a.remove(); react("Image enregistrée dans tes téléchargements 📥"); }; img.onerror = () => toast("Fais plutôt une capture d'écran de l'aperçu."); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }
+function dl(name, text, type){ const b = new Blob([text], {type}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+/* ================= ESPACE ENSEIGNANT ================= */
+let PROF = null, T = {st:{}, cur:null, m:"m1"};
+try { const r = JSON.parse(localStorage.getItem(TKEY) || "null"); if (r && r.st) T = Object.assign(T, r); } catch(e){}
+const saveT2 = () => { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch(e){} };
+const sid = d => (d.eleve || "Sans nom").trim() + "|" + (d.classe || "").trim();
+const ev = id => { const s = T.st[id]; s.ev = s.ev || {g:{}, c:{}}; return s.ev; };
+async function readJSON(f){ try { return JSON.parse(await f.text()); } catch(e) { return null; } }
+async function importFiles(files){ let a = 0, b = 0; for (const f of files) { const d = await readJSON(f); if (d && d.app === APPID && d.type === "eleve") { const id = sid(d); T.st[id] = {d, ev: T.st[id] ? T.st[id].ev : {g:{}, c:{}}}; if (!T.cur) T.cur = id; a++; } else if (d && d.app === APPID && d.type === "classe") { Object.assign(T.st, d.st || {}); a += Object.keys(d.st || {}).length; } else b++; } saveT2(); render(); toast(a + " copie(s) importée(s)." + (b ? " " + b + " fichier(s) ignoré(s)." : "")); }
+function csv(){ const q = v => `"${String(v == null ? "" : v).replace(/"/g,'""')}"`, L = [["Élève","Classe","Mission","Tâche","Auto-évaluation","Professeure","Commentaire"].map(q).join(";")];
+  Object.values(T.st).forEach(s => { const d = s.d, e = s.ev || {g:{}, c:{}}; MISSIONS.forEach(m => m.ind.forEach((t,i) => L.push([d.eleve, d.classe, m.titre, t[0], d.data.g[m.id+"-"+i] ? LV[d.data.g[m.id+"-"+i]-1] : "", e.g[m.id+"-"+i] ? LV[e.g[m.id+"-"+i]-1] : "", i ? "" : (e.c[m.id] || "")].map(q).join(";")))); const C = compLevels(e.g); Object.keys(C).forEach(c => { const o = C[c], g = o.n ? Math.round(o.s/o.n) : 0; L.push([d.eleve, d.classe, "BILAN", COMP[c], "", g ? LV[g-1] : "", ""].map(q).join(";")); }); });
+  dl("bureau-vallee-recapitulatif.csv", "\ufeff" + L.join("\r\n"), "text/csv"); }
+
+/* ---------- rendu et événements ---------- */
+var render = function(){ renderNav(); const v = S.view, views = {m1:viewM1, m2:viewM2, m3:viewM3, m4:viewM4, m5:viewM5, res:viewRes, dossier:viewDossier};
+  $("app").innerHTML = (views[v] || viewHome)();
+  const dr = $("drop"); if (dr) { ["dragenter","dragover"].forEach(t => dr.addEventListener(t, e => { e.preventDefault(); dr.classList.add("over"); })); ["dragleave","drop"].forEach(t => dr.addEventListener(t, e => { e.preventDefault(); dr.classList.remove("over"); })); dr.addEventListener("drop", e => importFiles([...e.dataTransfer.files])); } };
+var refreshLive = function(){ const m = MISSIONS.find(x => x.id === S.view); if (m) { const el = $("valid-"+m.id); if (el) el.outerHTML = validHTML(m); }
+  if (S.view === "m4") { const a = $("m4live"), b = $("m4syn"), c = $("m4fin"); if (a) { const old = [...a.querySelectorAll(".bar i")].map(i => i.style.width); a.innerHTML = m4Live(); a.querySelectorAll(".bar i").forEach((i, k) => { if (old[k] !== i.style.width) anim(i, [{width:old[k] || "0%"},{width:i.style.width}], {duration:600}); }); } if (b) b.innerHTML = m4Syn(); if (c) c.innerHTML = isFinite(priceFinal(S.v)) ? `<p class="infom">Soit ${eur(priceFinal(S.v) * 1.2)} TTC pour nos clients.</p>` : ""; }
+  if (S.view === "m5") { const f = $("flyer"); if (f) f.innerHTML = flyerSVG(S.v); }
+  if (S.view === "m1") { const f = $("fichep"); if (f) { const o = f.querySelector("i").style.width; f.innerHTML = ficheProg(); const i = f.querySelector("i"); if (o !== i.style.width) anim(i, [{width:o},{width:i.style.width}], {duration:500}); } }
+  if (calm()) freeze();
+  $("score").textContent = points() + " 📎"; };
+document.addEventListener("click", async e => { const pt = e.target.closest("[data-psy]"); if (pt) { S.v.psy = pt.dataset.psy; save(); keepScroll(render); const ok = +pt.dataset.psy === PSY; beep(ok); if (ok) react("Prix psychologique trouvé ! 🧠"); return; }
+  const b = e.target.closest("button, [data-view]"); if (!b) return;
+  if (b.dataset.view) { S.view = b.dataset.view; save(); render(); window.scrollTo(0,0); return; }
+  if (b.dataset.pick) { const [k, multi, n] = b.dataset.pick.split("|"); if (+multi) { let l = lst(S.v, k); if (l.includes(n)) l = l.filter(x => x !== n); else { if (l.length >= +multi) { toast("Maximum " + multi + " choix."); return; } l.push(n); } S.v[k] = l.join("|"); } else S.v[k] = n; save(); keepScroll(render); return; }
+  if (b.dataset.set) { const [k, v] = b.dataset.set.split("|"); if (k === "promo_type" && S.v.promo_type !== v) S.v.promo_off = ""; S.v[k] = v; save(); keepScroll(render); if (k === "pol") beep(v === "Écrémage"); return; }
+  if (b.dataset.qf) { const [i, o] = b.dataset.qf.split("|"); S.v["qf"+i] = o; save(); keepScroll(render); beep(o === (QFR[+i][1] ? "vrai" : "faux")); if (QFR.every((_,j) => S.v["qf"+j])) { const sc = QFR.filter((q,j) => S.v["qf"+j] === (q[1] ? "vrai" : "faux")).length; if (sc === 5) { confetti(); react("5 sur 5 ! +20 trombones bonus 📎"); } else react("Quiz terminé : " + sc + " sur 5."); } return; }
+  if (b.dataset.chk === "m2") { S.v.m2_c = "1"; save(); keepScroll(render); const ok = M2ROWS.every(r => m2ok(S.v, r)); beep(ok); if (ok) { confetti(); react("Tous tes calculs sont justes ! 🧮"); } return; }
+  if (b.dataset.chk === "m3") { S.v.m3_c = "1"; save(); keepScroll(render); const ok = m3all(S.v); beep(ok); if (ok) { confetti(); react("Tableau parfait : regarde, la courbe se trace ! 📈"); } return; }
+  if (b.dataset.chk === "promo") { S.v.promo_c = "1"; save(); keepScroll(render); beep(near(num(val("p_promo")), promoPrice(S.v), .011)); return; }
+  if (b.dataset.flimg) { svgToPng(flyerSVG(S.v, true), 840, 1188, "flyer-tonic-" + slug(val("eleve")) + ".png"); return; }
+  if (b.dataset.help) { const k = "help_" + b.dataset.help, n = (+S.v[k] || 0) + 1; S.v[k] = String(n); save(); keepScroll(render); react(["Voilà un indice ! 💡","Je t'explique autrement 🔄","Allez, on y va ensemble 🙋","Regarde cet exemple, puis fais pareil ! 🆘"][n-1]); return; }
+  if (b.dataset.valid) { const p0 = points(), from = mid(b); S.done[b.dataset.valid] = true; save(); keepScroll(render); confetti(); beep(true); celebrate(b.dataset.valid, p0, from); react(MISSIONS.every(m => S.done[m.id]) ? "Toutes les missions sont faites : +100 trombones bonus ! Le Tonic est prêt pour la tournée !" : "Mission validée : +100 trombones !"); return; }
+  if (b.dataset.pdf) { const i = MISSIONS.findIndex(m => m.id === b.dataset.pdf); doPrint(`<h1>Bureau Vallée · ${esc(val("eleve"))} · ${esc(val("classe"))}</h1>` + missionPrint(S.v, S.g, MISSIONS[i], i), (val("eleve") || "Stagiaire") + " - Bureau Vallée - mission " + (i+1)); return; }
+  if (b.id === "pdfAll") { doPrint(`<h1>Bureau Vallée · dossier de ${esc(val("eleve"))} · ${esc(val("classe"))}</h1><p>${points()} trombones · ${rank(points())}</p>` + MISSIONS.map((m,i) => `<div class="${i ? "pb" : ""}">` + missionPrint(S.v, S.g, m, i) + "</div>").join(""), (val("eleve") || "Stagiaire") + " - Bureau Vallée - dossier"); return; }
+  if (b.id === "exportS") { if (!val("eleve")) { toast("Indique d'abord ton prénom et ton nom dans « Mon planning »."); return; } dl("bureau-vallee-" + slug(val("eleve")) + ".json", JSON.stringify({app:APPID, type:"eleve", v:1, date:new Date().toISOString(), eleve:val("eleve"), classe:val("classe"), data:{v:S.v, g:S.g, done:S.done}}), "application/json"); react("Fichier enregistré : dépose-le pour ta professeure 📁"); return; }
+  if (b.id === "resetS") { if (confirm("Effacer toutes tes réponses de ce navigateur ?")) { S = {v:{}, g:{}, done:{}, view:"home"}; save(); render(); } return; }
+  if (b.id === "plock") { PROF = null; render(); return; }
+  if (b.dataset.ptab) { S.v._ptab = b.dataset.ptab; save(); render(); return; }
+  if (b.dataset.pstu) { T.cur = b.dataset.pstu; saveT2(); render(); return; }
+  if (b.dataset.pm) { T.m = b.dataset.pm; saveT2(); keepScroll(render); return; }
+  if (b.id === "pnext") { const ids = Object.keys(T.st).sort(); T.cur = ids[(ids.indexOf(T.cur) + 1) % ids.length]; saveT2(); render(); return; }
+  if (b.id === "pcsv") { csv(); return; }
+  if (b.id === "pbackup") { dl("bureau-vallee-corrections.json", JSON.stringify({app:APPID, type:"classe", st:T.st}), "application/json"); return; }
+  if (b.id === "pclear") { if (confirm("Retirer toutes les copies de ce navigateur ?")) { T = {st:{}, cur:null, m:"m1"}; saveT2(); render(); } return; }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("postit") && e.target.dataset.view) { e.preventDefault(); e.target.click(); } });
+document.addEventListener("input", e => { const el = e.target;
+  if (el.type === "radio" && el.name.startsWith("g|")) { S.g[el.name.slice(2)] = +el.value; save(); refreshLive(); return; }
+  if (el.type === "radio" && el.name.startsWith("t|")) { ev(T.cur).g[el.name.slice(2)] = +el.value; saveT2(); const p = $("pcomp"); if (p) p.innerHTML = compTable(ev(T.cur).g, "Compétences (selon mes évaluations)"); return; }
+  if (el.id && el.id.startsWith("tc|")) { ev(T.cur).c[el.id.slice(3)] = el.value; saveT2(); return; }
+  if (el.type === "file" || !el.id || el.id === "pcode") return;
+  S.v[el.id] = el.value; if (/^a_/.test(el.id)) delete S.v.m2_c; if (/^e_/.test(el.id)) delete S.v.m3_c; if (el.id === "p_promo") delete S.v.promo_c; save(); refreshLive(); });
+document.addEventListener("change", async e => { const el = e.target;
+  if (el.id === "importS" && el.files[0]) { const d = await readJSON(el.files[0]); if (d && d.app === APPID && d.type === "eleve") { S = {v:d.data.v || {}, g:d.data.g || {}, done:d.data.done || {}, view:"home"}; save(); render(); react("Travail de " + (d.eleve || "") + " repris."); } else toast("Ce fichier n'est pas une sauvegarde Bureau Vallée."); el.value = ""; return; }
+  if ((el.id === "pfiles" || el.id === "prestore") && el.files.length) { await importFiles([...el.files]); el.value = ""; } });
+/* ===== signature et animations ludiques ===== */
+const AUTEURE = "Marie Frison", IDEE = "Maryline Crapsky", LYCEE = "Lycée Jean Hanzelet, Pont-à-Mousson", UIKEY = "bureau-vallee-ui";
+let UI = {son:true, anim:true, pos:0};
+try { UI = Object.assign(UI, JSON.parse(localStorage.getItem(UIKEY) || "{}")); } catch(e){}
+const saveUI = () => { try { localStorage.setItem(UIKEY, JSON.stringify(UI)); } catch(e){} };
+const calm = () => !UI.anim || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim = (el, frames, o) => { if (el && el.animate && !calm()) return el.animate(frames, Object.assign({duration:450, easing:"cubic-bezier(.3,1.5,.5,1)"}, o)); };
+const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; };
+function applyUI(){ document.documentElement.classList.toggle("calm", !UI.anim); $("btnson").setAttribute("aria-pressed", UI.son); $("btnanim").setAttribute("aria-pressed", UI.anim); freeze(); }
+function freeze(){ const c = calm(); document.querySelectorAll("svg").forEach(s => { if (s.ownerSVGElement || !s.pauseAnimations) return; c ? s.pauseAnimations() : s.unpauseAnimations(); }); }
+/* un petit objet qui vole puis disparaît */
+function fx(txt, x, y, frames, o){ if (calm()) return; const s = document.createElement("span"); s.className = "fx"; s.setAttribute("aria-hidden", "true"); s.textContent = txt; s.style.fontSize = (o.size || 22) + "px"; document.body.appendChild(s); const at = (a, b, c, d) => `translate(${x + a}px,${y + b}px) translate(-50%,-50%) scale(${c}) rotate(${d}deg)`; const k = s.animate(frames.map(f => ({transform:at(f[0], f[1], f[2], f[3] || 0), opacity:f[4] == null ? 1 : f[4]})), {duration:o.d || 700, delay:o.wait || 0, easing:o.ease || "ease-out", fill:"both"}); k.onfinish = () => s.remove(); }
+function burst(x, y, set, n){ set = set || ["✨","📎","⭐"]; n = n || 7; for (let i = 0; i < n; i++) { const a = Math.PI*2*i/n + Math.random()*.5, d = 40 + Math.random()*40; fx(set[i % set.length], x, y, [[0,0,.3],[Math.cos(a)*d*.8, Math.sin(a)*d*.8, 1.1, 60],[Math.cos(a)*d, Math.sin(a)*d + 18, .4, 140, 0]], {size:16 + Math.random()*10, d:650 + Math.random()*200}); } }
+/* mission validée : tampon, étoiles qui filent vers le score, nouveau grade */
+function celebrate(id, p0, from){ const p1 = points(), sc = $("score"); if (calm()) return;
+  const v = $("valid-" + id), st = v && v.querySelector(".tampon"); anim(st, [{transform:"rotate(20deg) scale(4)", opacity:0},{transform:"rotate(-9deg) scale(.9)", opacity:1, offset:.7},{transform:"rotate(-9deg) scale(1)"}], {duration:520, easing:"ease-in"}); anim(v, [{transform:"none"},{transform:"translateY(5px)"},{transform:"none"}], {duration:180, delay:380, easing:"ease-out"});
+  const [tx, ty] = mid(sc); for (let i = 0; i < 10; i++) { const dx = tx - from[0], dy = ty - from[1], s = (Math.random() - .5) * 220; fx("📎", from[0], from[1], [[0,0,.4],[dx*.4 + s, dy*.35 - 40, 1.4, 180],[dx, dy, .5, 360]], {size:26, d:900, wait:300 + i*70, ease:"ease-in-out"}); }
+  sc.textContent = p0 + " 📎"; const t0 = performance.now() + 1100; (function step(t){ const k = Math.max(0, Math.min(1, (t - t0) / 800)); $("score").textContent = Math.round(p0 + (p1 - p0)*k) + " 📎"; if (k < 1) requestAnimationFrame(step); else $("score").textContent = points() + " 📎"; })(performance.now());
+  setTimeout(() => anim($("score"), [{transform:"scale(1)"},{transform:"scale(1.45) rotate(-5deg)"},{transform:"scale(1)"}], {duration:500}), 1150);
+  if (rank(p1) !== rank(p0)) setTimeout(() => { const r = document.createElement("div"); r.className = "rankup"; r.setAttribute("role", "status"); r.innerHTML = `Nouveau grade<b>${esc(rank(p1))}</b>`; document.body.appendChild(r); const k = anim(r, [{transform:"scale(.2) rotate(-12deg)", opacity:0},{transform:"scale(1.08) rotate(2deg)", opacity:1, offset:.12},{transform:"none", opacity:1, offset:.2},{transform:"none", opacity:1, offset:.88},{transform:"translateY(-60px) scale(.9)", opacity:0}], {duration:2900, easing:"ease-out"}); if (k) k.onfinish = () => r.remove(); else r.remove(); }, 1500); }
+/* accueil : la tournée du commercial, un arrêt par post-it */
+function tourneeHTML(){ const N = MISSIONS.length, n = MISSIONS.filter(m => S.done[m.id]).length, nx = MISSIONS.findIndex(m => !S.done[m.id]), at = nx < 0 ? N-1 : nx, two = t => `<g>${t}</g><g transform="translate(1100 0)">${t}</g>`;
+  const mont = `<path d="M0 150 q120 -40 250 -12 t230 0 q70 -78 170 -84 q90 6 150 84 q150 -34 300 12 v30 h-1100z" fill="#a9c9a4"/><path d="M618 60 v-20 h9 v8 h8 v-14 h10 v14 h8 v-6 h9 v18z" fill="#8c8f9a"/><path d="M676 60 v-14 l10 -9 l10 9 v14z" fill="#d9d2c0"/>`;
+  const mais = (x, w, h, col, toit, lab) => `<rect x="${x}" y="${152-h}" width="${w}" height="${h}" fill="${col}" stroke="#1d2433" stroke-width="3"/><path d="M${x-6} ${152-h} l${w/2+6} -26 l${w/2+6} 26z" fill="${toit}" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/>${[0,1,2].map(i => `<rect x="${x + 12 + i*(w-38)/2}" y="${152-h+34}" width="14" height="18" fill="#fff6d6" stroke="#1d2433" stroke-width="2"/>`).join("")}<rect x="${x+8}" y="${152-h+8}" width="${w-16}" height="19" rx="4" fill="#17376b"/><text x="${x+w/2}" y="${152-h+22}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Fredoka,Arial">${lab}</text>`;
+  const ville = mais(30,120,82,"#f3dcb0","#b8553a","ÉCOLE") + mais(215,130,72,"#dbe7f5","#54627c","CABINET") + [0,1,2,3,4].map(i => `<path d="M${400+i*44} 152 v-46 a19 19 0 0 1 38 0 v46z" fill="#fff8e6" stroke="#b8a579" stroke-width="3"/>`).join("") + `<rect x="394" y="58" width="226" height="24" fill="#e6d3a5" stroke="#b8a579" stroke-width="3"/><text x="507" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#5a4a1c" font-family="Fredoka,Arial">PLACE DUROC</text>` + mais(690,130,90,"#f6c9b4","#7a3f2c","MAIRIE") + mais(885,130,70,"#cfe6dc","#4b6b5f","ATELIER");
+  return `<div class="card usine"><div class="uh"><h2>Ma tournée dans Pont-à-Mousson</h2><span class="small">${n === N ? "Tous les arrêts sont faits, bravo !" : n ? n + " arrêt" + (n > 1 ? "s" : "") + " sur " + N + ". Chaque post-it validé fait avancer la camionnette." : "Chaque post-it validé fait avancer la camionnette."} Attrape les trombones au passage !</span></div>
+  <svg class="scene" viewBox="0 0 1100 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une camionnette traverse Pont-à-Mousson"><circle cx="720" cy="40" r="22" fill="#ffd66b"/><g class="px" style="animation-duration:60s">${two(mont)}</g><g class="px" style="animation-duration:20s">${two(ville)}</g>
+   <rect y="150" width="1100" height="50" fill="#4a5366"/><rect y="150" width="1100" height="5" fill="#c9cfda"/><g class="px" style="animation-duration:5.5s">${Array.from({length:23}, (_, i) => `<rect x="${i*100}" y="176" width="52" height="5" rx="2" fill="#fff"/>`).join("")}</g>
+   <g class="fum"><circle cx="452" cy="172" r="7" fill="#fff"/></g><g class="van"><g stroke="#1d2433" stroke-width="4" stroke-linejoin="round"><path d="M466 100 h112 v74 h-112z" fill="#ffc531"/><path d="M578 116 h34 l24 28 v30 h-58z" fill="#cf4420"/><path d="M588 124 h20 l15 19 h-35z" fill="#dff0ff"/></g><text x="522" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#17376b" font-family="Fredoka,Arial">PÔLE PRO</text><circle cx="633" cy="158" r="4" fill="#fff6c2"/></g>
+   ${[494,606].map(x => `<g class="rot"><circle cx="${x}" cy="176" r="15" fill="#1d2433"/><circle cx="${x}" cy="176" r="7" fill="#c9cfda"/><path d="M${x-11} 176 h22 M${x} 165 v22" stroke="#c9cfda" stroke-width="2.5"/></g>`).join("")}
+   ${[0,1,2,3].map(i => `<g class="clip" style="transform:translateX(${120+i*280}px);animation-delay:${-i*2.75}s"><g transform="translate(0 ${[26,52,18,42][i]})"><rect x="-22" y="-22" width="48" height="48" fill="transparent"/><path d="M-8 10 l14 -18 a6 6 0 0 1 10 8 l-16 20 a10 10 0 0 1 -16 -12 l15 -19" fill="none" stroke="#cf4420" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>`).join("")}</svg>
+  <div class="route"><span class="rail"></span><span class="railf" style="width:calc((100% - .8rem)*${at}/${N})"></span><span class="pion" id="pion" style="left:calc(.4rem + (100% - .8rem)*${(at + .5)/N})" aria-hidden="true"><span>🚚</span></span>
+   ${MISSIONS.map((m, i) => `<button class="stn ${S.done[m.id] ? "ok" : i === nx ? "now" : ""}" style="--sc:${m.col}" data-view="${m.id}" aria-label="Post-it ${i+1} : ${esc(m.court)}${S.done[m.id] ? ", validé" : ""}"><span class="rond">${m.ic}</span><span class="nm">${m.court}</span></button>`).join("")}</div></div>`; }
+function heroBy(){ return `<div class="heroby"><span class="sign">Créé par ${AUTEURE}<small>${LYCEE}</small><small>d'après une idée de ${IDEE}</small></span></div>`; }
+function ficheProg(){ const n = FICHE.filter(f => val(f[0]).trim()).length, p = Math.round(n / FICHE.length * 100); return `<div class="fp">Fiche remplie à ${p} %${p === 100 ? " 🎉" : ""}<div class="capbar"><i style="width:${p}%"></i></div></div>`; }
+/* post-it 2 : de quoi est fait le prix TTC, une fois les calculs justes */
+function prixHTML(){ const L = [["Prix d'achat",4.83,"#17376b"],["Transport",.03,"#cf4420"],["Distribution",.02,"#0d8577"],["Notre marge",1.02,"#ffc531"],["TVA pour l'État",1.18,"#9aa5c4"]]; return `<div class="decomp"><h3>De quoi est fait le prix de 7,08 € TTC ?</h3><div class="barre">${L.map(l => `<i style="flex:${l[1]*100} 1 0;background:${l[2]}"></i>`).join("")}</div><ul>${L.map(l => `<li><i style="background:${l[2]}"></i>${l[0]} : <b>${eur(l[1])}</b></li>`).join("")}</ul></div>`; }
+/* entrée en scène de chaque page, uniquement quand on change de page */
+let LASTV = null; const ORDER = () => ["home"].concat(MISSIONS.map(m => m.id), ["res","dossier","prof"]);
+function enter(){ const o = ORDER(), dir = LASTV && o.indexOf(S.view) < o.indexOf(LASTV) ? -1 : 1; if (LASTV === S.view) return; LASTV = S.view; if (S.view === "prof") return;
+  const st = document.querySelector("#app .stack"); if (!st) return; [...st.children].slice(0, 7).forEach((c, i) => anim(c, [{transform:`translateX(${dir*60}px)`, opacity:0},{transform:"none", opacity:1}], {duration:480, delay:i*60, easing:"cubic-bezier(.2,.9,.3,1)", fill:"backwards"}));
+  document.querySelectorAll(".plan .postit, .posters .poster").forEach((p, i) => anim(p, [{transform:"translateY(-70px) rotate(14deg) scale(1.25)", opacity:0},{transform:getComputedStyle(p).transform, opacity:1}], {duration:480, delay:250 + i*90, fill:"backwards"}));
+  if (S.view === "home") { const nx = MISSIONS.findIndex(m => !S.done[m.id]), pos = nx < 0 ? 4 : nx, p = $("pion"); if (p && pos !== UI.pos) { const w = p.parentElement.clientWidth / 5 * (UI.pos - pos); anim(p, [0,.25,.5,.75,1].map((k, i) => ({transform:`translate(${w*(1-k)}px,${i % 2 ? -34 : 0}px) rotate(${i % 2 ? 14 : 0}deg)`})), {duration:1500, delay:900, easing:"ease-in-out", fill:"backwards"}); UI.pos = pos; saveUI(); } } }
+/* réactions aux clics : on note d'où part le clic avant que la page se redessine */
+let FROM = null, SERIE = 0, CATCH = 0;
+document.addEventListener("click", e => { const b = e.target.closest("button"); FROM = b ? {xy:e.detail ? [e.clientX, e.clientY] : mid(b), data:Object.assign({}, b.dataset), on:b.getAttribute("aria-pressed")} : null; }, true);
+document.addEventListener("click", e => { const u = e.target.closest(".uib");
+  if (u) { if (u.id === "btnson") UI.son = !UI.son; else UI.anim = !UI.anim; saveUI(); applyUI(); if (u.id === "btnson" && UI.son) beep(true); return; }
+  const c = e.target.closest(".clip"); if (c) { CATCH++; anim(c.firstElementChild.lastElementChild, [{transform:"none"},{transform:"scale(1.9) rotate(200deg)", opacity:0},{transform:"none", opacity:0, offset:.95},{transform:"none", opacity:1}], {duration:1500, easing:"ease-out"}); burst(e.clientX, e.clientY, ["✨","📎"], 8); if (CATCH % 5 === 0) { beep(true); react(CATCH + " trombones attrapés ! Quel réflexe ! 📎"); } return; }
+  if (e.target.closest("[data-psy]") && num(val("psy")) === PSY) { burst(e.clientX, e.clientY, ["🎯","⭐","✨"], 12); return; }
+  if (!FROM) return; const d = FROM.data, key = Object.keys(d).find(k => ["pick","set","qf"].includes(k)), now = key && [...document.querySelectorAll("#app button")].find(b => b.dataset[key] === d[key]);
+  if (now && key !== "qf" && !now.classList.contains("bad") && now.getAttribute("aria-pressed") === "true") { anim(now, [{transform:"scale(.85)"},{transform:"scale(1.12)"},{transform:"none"}], {duration:350}); if (FROM.on !== "true") burst(FROM.xy[0], FROM.xy[1], ["✨","📎"], 5); }
+  if (d.set && d.set.startsWith("promo_type")) anim(now, [{transform:"perspective(700px) rotateY(180deg) scale(.9)"},{transform:"perspective(700px) rotateY(0) scale(1)"}], {duration:650});
+  if (d.set && d.set.startsWith("pol|") && now && now.classList.contains("bad")) secoue(now);
+  if (d.set && d.set.startsWith("fl_theme") || d.pick && d.pick.startsWith("promo_off")) anim(document.querySelector("#flyer svg"), [{transform:"perspective(900px) rotateY(80deg)"},{transform:"perspective(900px) rotateY(-10deg)"},{transform:"none"}], {duration:550});
+  if (d.pick && d.pick.startsWith("mat|") && FROM.on !== "true") { const it = MATERIEL.find(x => x[0] === d.pick.split("|")[2]), sc = document.querySelector(".sacic"); if (it && sc) { const [x, y] = mid(sc), dx = x - FROM.xy[0], dy = y - FROM.xy[1]; fx(it[1], FROM.xy[0], FROM.xy[1], [[0,0,1],[dx*.5, dy*.5 - 70, 1.5, 140],[dx, dy, .5, 320]], {size:34, d:650, ease:"ease-in-out"}); anim(sc, [{transform:"none"},{transform:"scale(1.3) rotate(-10deg)"},{transform:"none"}], {duration:350, delay:600}); } }
+  if (d.qf) { const [i, o] = d.qf.split("|"), good = o === (QFR[+i][1] ? "vrai" : "faux"); if (good) burst(FROM.xy[0], FROM.xy[1], ["🎉","📎","✨"], 9); else secoue(now && now.closest(".qi")); SERIE = good ? SERIE + 1 : 0; if (SERIE >= 3 && !QFR.every((_, j) => S.v["qf"+j])) react(SERIE + " bonnes réponses d'affilée ! 🔥"); }
+  if (d.chk === "m2") { document.querySelectorAll("table.calc tbody tr").forEach((t, i) => anim(t.lastElementChild, [{transform:"scale(0) rotate(-90deg)", opacity:0},{transform:"none", opacity:1}], {duration:350, delay:i*90, fill:"backwards"})); document.querySelectorAll(".decomp .barre i").forEach((t, i) => anim(t, [{transform:"scaleX(0)"},{transform:"none"}], {duration:450, delay:800 + i*260, easing:"ease-out", fill:"backwards"})); }
+  if (d.chk === "m3") document.querySelectorAll("table.enq2 input").forEach((t, i) => anim(t, [{transform:"rotateX(90deg)", opacity:.2},{transform:"none", opacity:1}], {duration:300, delay:Math.floor(i/5)*70 + (i%5)*35, easing:"ease-out", fill:"backwards"}));
+  if (d.valid === "m4") fx("✉️", FROM.xy[0], FROM.xy[1], [[0,0,.6],[80,-120,1.5,-12],[innerWidth, -innerHeight*.8, .7, 20]], {size:54, d:1500, wait:250, ease:"ease-in"});
+  if (d.valid === "m5") fx("🚚", innerWidth + 60, innerHeight*.55, [[0,0,1],[-innerWidth*.5,-8,1.1],[-innerWidth - 130,0,1]], {size:80, d:2400, wait:400, ease:"linear"}); });
+function secoue(el){ anim(el, [0,-9,9,-6,6,0].map(x => ({transform:`translateX(${x}px)`})), {duration:420, easing:"ease-out"}); }
+
+/* ===== interface pétillante + mascotte Tonic ===== */
+const MCOL = {home:"#17376b"}; MISSIONS.forEach(m => MCOL[m.id] = m.col); Object.assign(MCOL, {res:"#2459a8", dossier:"#0d8577", prof:"#1d2433"});
+(function(){ const f = document.createElement("div"); f.className = "fizz"; f.setAttribute("aria-hidden","true"); for (let i = 0; i < 14; i++) { const b = document.createElement("i"), s = 10 + Math.random()*34; b.textContent = ["📎","✏️","📌","📐"][i%4]; b.style.fontSize = (14 + s*.4) + "px"; b.style.left = Math.random()*100 + "%"; b.style.animationDuration = (9 + Math.random()*12) + "s"; b.style.animationDelay = (-Math.random()*18) + "s"; f.appendChild(b); } document.body.prepend(f);
+ const bd = document.createElement("div"); bd.id = "buddy"; bd.innerHTML = `<div class="bsay" id="bsay" role="status"></div><div id="bsvg" title="Clique sur moi pour une astuce"></div>`; document.body.appendChild(bd); })();
+let MOOD = "happy";
+function buddySVG(w){ let s = tonicSVG({w}); const mouth = MOOD === "sad" ? `<path d="M50 152 q10 -10 20 0" stroke="#1d2433" stroke-width="4" fill="none" stroke-linecap="round"/>` : MOOD === "wow" ? `<ellipse cx="60" cy="150" rx="7" ry="9" fill="#1d2433"/>` : `<path d="M48 146 q12 12 24 0 z" fill="#1d2433"/>`;
+  return s.replace(`<path d="M48 146 q12 12 24 0 z" fill="#1d2433"/>`, mouth); }
+function drawBuddy(){ const h = $("bsvg"); if (h) h.innerHTML = buddySVG(window.innerWidth < 640 ? 70 : 120); if (calm()) freeze(); }
+let SAYT; function buddySay(t, mood){ MOOD = mood || "happy"; drawBuddy(); const s = $("bsay"), b = $("buddy"); s.textContent = t; s.classList.add("on"); b.classList.remove("jump","sad"); void b.offsetWidth; b.classList.add(mood === "sad" ? "sad" : "jump"); clearTimeout(SAYT); SAYT = setTimeout(() => { s.classList.remove("on"); MOOD = "happy"; drawBuddy(); }, 4200); }
+react = function(t){ buddySay(t, "happy"); };
+toast = function(t){ buddySay(t, /n'est pas|Maximum|Indique|pas une|incorrect|Fais plutôt/i.test(t) ? "sad" : "wow"); };
+const _beep = beep; beep = function(ok){ _beep(ok); if (!ok) { MOOD = "sad"; drawBuddy(); const b = $("buddy"); b.classList.remove("jump","sad"); void b.offsetWidth; b.classList.add("sad"); setTimeout(() => { MOOD = "happy"; drawBuddy(); }, 2500); } };
+document.addEventListener("mousemove", e => { document.querySelectorAll("#bsvg .pup, .hero .pup").forEach(g => { const svg = g.ownerSVGElement, r = svg.getBoundingClientRect(), cx = r.left + r.width*.3, cy = r.top + r.height*.6, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1; g.setAttribute("transform", `translate(${(dx/d*4).toFixed(1)} ${(dy/d*4).toFixed(1)})`); }); });
+const TIPS = ["Je suis le Tonic : 4 compartiments modulables et superposables ! ✏️","Coût de revient × coefficient = prix de vente TTC","PV HT = PV TTC ÷ 1,20","Le prix psychologique, c'est le prix qui a le PLUS d'acheteurs potentiels.","Écrémage = un prix au-dessus des concurrents, justifié par nos services.","Une opération promo : une cible, une offre, du matériel, de la communication.","Un mail pro : objet, formule d'appel, message, formule de politesse.","Pense à « Enregistrer mon travail » dans Mon dossier ! 📁"];
+document.addEventListener("click", e => { if (e.target.closest("#bsvg")) buddySay(TIPS[Math.floor(Math.random()*TIPS.length)], "wow"); });
+document.addEventListener("click", e => { const z = document.querySelector(".poster.zoom"), p = e.target.closest(".poster");
+ if (z) { z.classList.remove("zoom"); document.querySelectorAll(".pback").forEach(x => x.remove()); if (p === z) return; }
+ if (p && !e.target.closest("a")) { const bk = document.createElement("div"); bk.className = "pback"; document.body.appendChild(bk); p.classList.add("zoom"); } });
+const _render = render;
+render = function(){ _render(); document.documentElement.style.setProperty("--mc", MCOL[S.view] || "#17376b"); drawBuddy(); enter(); if (calm()) freeze(); };
+document.addEventListener("click", e => { if (e.target.closest("[data-set^='fl_theme']")) drawBuddy(); });
+window.addEventListener("resize", drawBuddy);
+setTimeout(() => buddySay(val("eleve") ? "Re-bonjour " + val("eleve").split(" ")[0] + " ! On reprend la tournée ? ✏️" : "Salut ! Moi c'est Tonic, le nouveau pot à crayons. Aide-moi à trouver mon prix ! ✏️", "wow"), 700);
+
+applyUI(); render();
+
+</script>
+</body>
+</html>
